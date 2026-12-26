@@ -4,6 +4,8 @@
 
 ## 未发布
 
+- 新增：接入 Apple Silicon 原生零样本跨语种后端 `mlx-cosyvoice`（基于 `mlx-audio-plus` + `mlx-community/CosyVoice2-0.5B-8bit`，零 PyTorch 加载、自动 24 kHz 参考音重采样、`auto` 跨语种/情绪指令路由与进程级模型缓存），新增 `--model` / `--mlx-mode` 参数、可选依赖 `[mlx]` 与 ADR 0005（#5，节点 character-tts-v1）
+- 修复：实听拦截并修复 `CosyVoice2-0.5B` 接收长多句导演说明时将指令尾句念进语音的泄漏缺陷，引入简短防泄漏指令标准化表并补齐回归单测（#5，节点 character-tts-v1）
 - 新增：支持长篇朗读韵律编排（`pause_after_ms`、`rate_override`/`pitch_override`/`volume_override`、6 类叙事/命题/轻声独白情绪预设）、`--vocal-warmth` 暖声母带 EQ、`--stitch` 整轨防爆音拼接与段间相对动态增益保留；新增 `scripts/examples/charades_readme.yaml` 并完成实听多轮精修（#4，节点 character-tts-v1）
 - 修复：扩展中文读音词典修复实听发现的 `比划`（`bǐ huā` -> `比画`）、`ADE` 粘连吞字与 `CharADEs` 读音问题（#4，节点 character-tts-v1）
 - 验证：完成全量 60 条中/日/英三语配音文件（120 个 `wav`/`mp3`）本地生成、二次运行 60/60 幂等缓存命中、`-16 LUFS` 响度实测抽检、AC 验收填表与预发交付报告（#3，节点 character-tts-v1）

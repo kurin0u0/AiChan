@@ -198,6 +198,8 @@ def synthesize_single_line(
     apply_lexicon: bool = True,
     endpoint: str | None = None,
     allow_remote: bool = False,
+    model_id: str | None = None,
+    mlx_mode: str | None = None,
     enable_chatgpt_voice: bool | None = None,
 ) -> SynthesisItemResult:
     """Synthesize a single arbitrary line through normalization, TTS, and FFmpeg mastering."""
@@ -217,6 +219,8 @@ def synthesize_single_line(
         provider_name,
         endpoint=endpoint,
         allow_remote=allow_remote,
+        model_id=model_id,
+        mlx_mode=mlx_mode,
     )
     active_mastering = mastering or MasteringConfig()
     refs_index = _index_validated_refs(refs_manifest) if active_provider.requires_reference else {}
@@ -273,6 +277,8 @@ def build_voice_pack(
     apply_lexicon: bool = True,
     endpoint: str | None = None,
     allow_remote: bool = False,
+    model_id: str | None = None,
+    mlx_mode: str | None = None,
     enable_chatgpt_voice: bool | None = None,
 ) -> PackBuildSummary:
     """Batch-synthesize a voice pack with idempotent caching and atomic manifest output."""
@@ -306,6 +312,8 @@ def build_voice_pack(
         provider_name,
         endpoint=endpoint,
         allow_remote=allow_remote,
+        model_id=model_id,
+        mlx_mode=mlx_mode,
     )
     active_mastering = mastering or MasteringConfig()
     if stitch and "wav" not in active_mastering.formats:

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from aichan_tts.errors import AiChanError
 from aichan_tts.pipeline import build_voice_pack, synthesize_single_line
-from aichan_tts.providers import PROVIDER_NAMES
+from aichan_tts.providers import PROVIDER_NAMES, VALID_MLX_MODES
 from aichan_tts.reference_validator import (
     init_local_refs_scaffold,
     load_refs_manifest,
@@ -136,6 +136,8 @@ def _cmd_synth_line(args: argparse.Namespace) -> int:
         apply_lexicon=not args.no_lexicon,
         endpoint=args.endpoint,
         allow_remote=args.allow_remote,
+        model_id=args.model,
+        mlx_mode=args.mlx_mode,
     )
     print(json.dumps(result.as_dict(), ensure_ascii=False, indent=2))
     return 0
@@ -163,6 +165,8 @@ def _cmd_build_pack(args: argparse.Namespace) -> int:
         apply_lexicon=not args.no_lexicon,
         endpoint=args.endpoint,
         allow_remote=args.allow_remote,
+        model_id=args.model,
+        mlx_mode=args.mlx_mode,
     )
     print(
         f"built pack '{summary.pack_id}' via {summary.provider}: "
@@ -213,6 +217,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_line.add_argument("--vocal-warmth", action="store_true", help="Apply warm close-mic vocal EQ")
     p_line.add_argument("--no-lexicon", action="store_true", help="Disable pronunciation lexicon")
     p_line.add_argument("--refs-manifest", default=None, help="Path to local BYOR refs_manifest.yaml")
+    p_line.add_argument("--model", default=None, help="Override MLX model repo ID (for mlx-cosyvoice)")
+    p_line.add_argument(
+        "--mlx-mode",
+        default=None,
+        choices=VALID_MLX_MODES,
+        help="CosyVoice inference mode: auto|instruct|zero-shot|cross-lingual",
+    )
     p_line.add_argument("--endpoint", default=None, help="Override local HTTP provider endpoint")
     p_line.add_argument("--allow-remote", action="store_true", help="Allow non-loopback HTTP endpoint")
     p_line.set_defaults(func=_cmd_synth_line)
@@ -233,6 +244,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_pack.add_argument("--no-lexicon", action="store_true", help="Disable pronunciation lexicon")
     p_pack.add_argument("--force", action="store_true", help="Ignore idempotent cache and resynthesize")
     p_pack.add_argument("--refs-manifest", default=None, help="Path to local BYOR refs_manifest.yaml")
+    p_pack.add_argument("--model", default=None, help="Override MLX model repo ID (for mlx-cosyvoice)")
+    p_pack.add_argument(
+        "--mlx-mode",
+        default=None,
+        choices=VALID_MLX_MODES,
+        help="CosyVoice inference mode: auto|instruct|zero-shot|cross-lingual",
+    )
     p_pack.add_argument("--endpoint", default=None, help="Override local HTTP provider endpoint")
     p_pack.add_argument("--allow-remote", action="store_true", help="Allow non-loopback HTTP endpoint")
     p_pack.set_defaults(func=_cmd_build_pack)

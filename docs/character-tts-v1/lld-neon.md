@@ -65,7 +65,8 @@
 - **`fish-speech` (`POST /v1/tts`)**：JSON 载荷包含 `text`, `references=[{"audio": base64, "text": prompt_text}]`, `format="wav"`；
 - **`mock`**：纯 Python `wave` 模块生成 24 kHz 16-bit PCM 谐波包络音频（根据角色与语种映射基频：`claude` 低沉温和 210–250 Hz，`gemini` 清亮明快 330–400 Hz，按文本长度动态确定 0.8–3.5s 时长，确保 `ffmpeg` 静音裁剪与 `-16 LUFS` 实测真实有效）；
 - **`macos-say`**：调用 `/usr/bin/say -v <voice> -r <rate> -o <tmp.aiff> -- <text>` 再由 `ffmpeg` 转 WAV；
-- **`edge-tts`**：异步调用 `edge_tts.Communicate(text, voice=..., rate=..., pitch=...).save(tmp.mp3)`，随后送入统一 `ffmpeg` 母带链。
+- **`edge-tts`**：异步调用 `edge_tts.Communicate(text, voice=..., rate=..., pitch=..., volume=...).save(tmp.mp3)`，随后送入统一 `ffmpeg` 母带链；
+- **`mlx-cosyvoice`**（Apple Silicon 原生 MLX，可选依赖 `[mlx]`）：通过 `mlx-audio-plus` 进程内加载 `mlx-community/CosyVoice2-0.5B-8bit`（可配 `CosyVoice3`），按进程级模型缓存避免重复加载；自动将本地 BYOR 日语参考音频经 `ffmpeg` 重采样为 24 kHz 单声道 `float32`；在 `--mlx-mode auto` 下按语种智能路由（`ja -> ja` 走 `zero-shot`，`ja -> zh` 且有情绪指令走 `instruct`，`ja -> en` 走 `cross-lingual`）；若本机未装 `torch` 则仅隔离上游未使用的离线转换脚本导入。
 
 ## 5. 音频母带与原子交付（`mastering.py` & `pipeline.py`）
 
