@@ -4,4 +4,6 @@
 
 ## 未发布
 
+- 新增：实现 `aichan_tts` 核心包、角色注册表（Claude/Gemini 启用，ChatGPT 按 `meow-ai-arena` 署名预留且开关封禁）、60 条中/日/英 AI Agent 语音包、跨语种读音词典、BYOR 日语参考音校验、`ffmpeg` `-16 LUFS` 原子母带、6 类 TTS 后端与 22 项自动化测试（#2，节点 character-tts-v1）
+- 修复：自审发现并修复 5 处隐患——`line_id`/`pack_id` 路径遍历校验、HTTP 302 跨主机重定向 SSRF 拦截、`ogg` 非标准采样率自动对齐 48 kHz、未知情绪显式报错、`pyproject.toml` SPDX 规范与削波测试样本（#2，节点 character-tts-v1）
 - 新增：建立 `AiChan` 大厂级工程治理基线（`AGENTS.md`、`CONTRIBUTING.md`、协作流程、Issue/PR 模板、`check_private.py` 隐私与版权音频门禁、`check_docs.py` 文档校验）与 `character-tts-v1` 契约文档九件套（#1，节点 character-tts-v1）

@@ -1,0 +1,64 @@
+id: claude
+display_name: Claude 娘
+model_family: Anthropic Claude
+status: active
+enabled: true
+feature_flag: null
+visual_reference:
+  repo: https://github.com/lmy414/ai-chan-sheets
+  entry: "11_Claude娘_Anthropic"
+  original_author: "ZipZipPipe（胖次狐）"
+  attribution_text: "角色形象与原始设定参考 ZipZipPipe（https://space.bilibili.com/4168597），设定图参考 lmy414/ai-chan-sheets #11（CC BY-NC-SA 4.0，署名、非商用）。"
+  license: "Non-commercial attribution required (ZipZipPipe / CC BY-NC-SA 4.0 sheets)"
+  excluded_sources: []
+voice_profile:
+  archetype: "Makima (Chainsaw Man, JP VA archetype)"
+  source_ref_lang: ja
+  supported_langs:
+    - zh
+    - ja
+    - en
+  default_emotion: calm
+  base_speed: 0.94
+  persona_summary: "修长从容的橘发书卷系大姐姐，声线低沉平稳、气声柔和、略带微笑的温柔掌控感，不急不躁、不拔高音量。"
+  emotions:
+    calm:
+      speed: 0.94
+      instruct: "平静柔和、略带微笑的低声交代，语速稍慢，尾音轻落。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+    gentle_control:
+      speed: 0.90
+      instruct: "温柔但自带掌控感，轻轻放慢节奏，像在耐心等待对方点头确认。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+    pleased:
+      speed: 0.95
+      instruct: "温和满意地轻声肯定，自然微笑收尾，不夸张欢呼。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+    warning:
+      speed: 0.91
+      instruct: "保持绝对冷静，略微低沉清晰地指出问题与风险，不惊慌不指责。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+  fallback_voices:
+    edge_tts:
+      zh:
+        voice: "zh-CN-XiaoxiaoNeural"
+        rate: "-8%"
+        pitch: "-4Hz"
+      ja:
+        voice: "ja-JP-NanamiNeural"
+        rate: "-8%"
+        pitch: "-5Hz"
+      en:
+        voice: "en-US-AriaNeural"
+        rate: "-8%"
+        pitch: "-4Hz"
+    macos_say:
+      zh:
+        voice: "Tingting"
+        rate: 165
+      ja:
+        voice: "Kyoko"
+        rate: 165
+      en:
+        voice: "Samantha"
+        rate: 165

@@ -28,5 +28,5 @@
 ## 3. 运行记录
 
 - 契约单 `#1`：已通过 `check_private.py`（`0 problem(s)`）、`check_docs.py`（全项 `ok`）与 `ruff check tools`（`All checks passed!`）。
-- 实现单 `#2`：待写入 `pytest` / `ruff` 运行结果。
+- 实现单 `#2`：已通过 `ruff check src tests tools`（`All checks passed!`）与 `pytest -v`（`22 passed`，覆盖角色署名、ChatGPT 暂缓封禁、60 条三语台词、读音词典、BYOR Git 追踪与削波校验、本地 HTTP 零样本适配器、SSRF 302 重定向阻断、路径遍历阻断与 FFmpeg 多格式母带/幂等缓存）。
 - E2E 单 `#3`：待写入本地 `edge-tts` / `macos-say` / `mock` 全量语音包生成与响度实测记录。
