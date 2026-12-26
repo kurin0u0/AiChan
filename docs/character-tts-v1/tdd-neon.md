@@ -1,0 +1,32 @@
+# 角色配音管线 v1：测试设计 TDD（Neon）
+
+- 节点：`character-tts-v1`
+- 状态：契约基线（实现单完成后逐项回填运行结果）
+
+## 1. 测试金字塔与策略
+
+严格遵循测试先行原则，分五层验证，所有自动化测试在无外网、无版权音频、无 GPU 的标准 CI（Ubuntu + `ffmpeg`）与 Apple Silicon Mac 均可 100% 稳定通过：
+
+| 层级 | 测试文件 | 覆盖风险 | 依赖 |
+| --- | --- | --- | --- |
+| 1. 契约与合规测试 | `tests/test_registry_and_scripts.py` | 角色 Schema、署名准确性、ChatGPT 暂缓封禁、60 条三语台词完整性、读音词典有效性 | 纯 Python |
+| 2. 文本与安全测试 | `tests/test_text_normalizer.py` | 控制字符注入清理、超长文本拒绝、中/日/英技术词读音替换不破坏周边语义 | 纯 Python |
+| 3. BYOR 参考音频校验测试 | `tests/test_reference_validator.py` | 时长越界（<3s / >15s）、纯静音、削波失真、低采样率、缺非商用确认、Git 追踪泄漏阻断 | `ffmpeg` + 临时 git 仓 |
+| 4. Provider 与安全边界测试 | `tests/test_providers.py` | `mock` 确定性、SSRF 非回环阻断、`gpt-sovits`/`cosyvoice`/`fish-speech` HTTP 载荷与错误处理 | 本地 `http.server` |
+| 5. 音频母带与端到端回归 | `tests/test_mastering_and_pipeline.py` | `ffmpeg` 静音裁剪、`-16 LUFS` / `-1.5 dBTP`、多格式导出、原子写、SHA-256 清单、幂等缓存命中与 `--force`、CLI 退出码 | `ffmpeg` / `ffprobe` |
+| 6. 仓库治理门禁测试 | `tests/test_repo_hygiene.py` | `check_private.py` 对版权音频/权重/路径/邮箱/密钥的精确拦截能力 | 纯 Python |
+
+## 2. 关键失败与边界用例清单
+
+1. **ChatGPT 误合成防护**：`synth-line --character chatgpt` 与 `build-pack` 含 `chatgpt` 行，在默认环境下必须返回 `E_CHARACTER_DEFERRED`（exit code 3），且不写任何目标文件。
+2. **来源混用防护**：篡改 `chatgpt.yaml` 引用 `ai-chan-sheets` 或缺少 `小叶子XIYZ` 署名时，加载器立即抛 `E_SCHEMA_INVALID`。
+3. **BYOR Git 追踪泄漏防护**：在临时 Git 仓库中 `git add` 一个合成测试 `.wav` 作为参考音，`validate-refs` 必须抛出 `E_COMPLIANCE_TRACKED_REF`（exit code 6）。
+4. **SSRF / 隐私外泄防护**：将 `gpt-sovits` URL 设为 `https://example.com:9880` 且不传 `--allow-remote`，必须在发包前拒绝并抛出 `E_REMOTE_ENDPOINT_BLOCKED`（exit code 8）。
+5. **静音与削波参考音防护**：用 `ffmpeg` 动态生成 5s 纯静音 WAV 与 5s 0 dBFS 方波削波 WAV，校验器分别精准报错。
+6. **幂等缓存与原子写入**：二次运行相同 `build-pack` 全部命中 `cached: true` 且不调用 provider；修改单句文本后仅重新合成该句；`--force` 强制全量重合成；母带异常时目标文件不存在且无残留 `.tmp.*`。
+
+## 3. 运行记录
+
+- 契约单 `#1`：已通过 `check_private.py`（`0 problem(s)`）、`check_docs.py`（全项 `ok`）与 `ruff check tools`（`All checks passed!`）。
+- 实现单 `#2`：待写入 `pytest` / `ruff` 运行结果。
+- E2E 单 `#3`：待写入本地 `edge-tts` / `macos-say` / `mock` 全量语音包生成与响度实测记录。
