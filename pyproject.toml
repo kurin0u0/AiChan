@@ -19,20 +19,15 @@ preview = [
     "edge-tts>=7.0.0",
 ]
 mlx = [
-    "mlx-audio-plus>=0.1.7",
-    "mlx>=0.25.2",
-    "mlx-lm>=0.18.0,<0.30.0",
-    "transformers>=4.49.0,<5.0.0",
-    "huggingface_hub>=0.27.0,<1.0",
+    "mlx-audio>=0.6.13",
+    "mlx>=0.32.4",
+    "transformers>=5.14.0",
+    "huggingface_hub>=1.0",
     "soundfile>=0.13.1",
-    "sounddevice>=0.5.1",
-    "pyloudnorm>=0.1.1",
-    "librosa>=0.11.0",
-    "einops>=0.8.0",
-    "scipy>=1.6.0",
+    "sounddevice>=0.5.3",
+    "scipy>=1.10.0",
     "sentencepiece>=0.2.0",
-    "protobuf>=5.0.0",
-    "jinja2>=3.1.0",
+    "jinja2>=3.1.6",
 ]
 dev = [
     "pytest>=8.0.0",

@@ -51,6 +51,7 @@ class CharacterProfile:
     persona_summary: str
     emotions: dict[str, EmotionPreset]
     fallback_voices: dict[str, Any] = field(default_factory=dict)
+    voice_design_persona: str = ""
 
     def get_emotion(self, emotion: str | None) -> EmotionPreset:
         if emotion is None:
@@ -78,6 +79,7 @@ class VoiceLine:
     rate_override: str | None = None
     pitch_override: str | None = None
     volume_override: str | None = None
+    instruct_override: str | None = None
 
 
 @dataclass(frozen=True)

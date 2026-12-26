@@ -21,7 +21,7 @@ AiChan 是一个合规优先的开源角色 TTS 配音工具与中/日/英三语
 
 - **通用角色 TTS 配音管线：** 支持按角色人设、情绪标签与技术词读音表（`API`、`PR`、`Token`、`GitHub`、`refiLLMe` 等）批量合成中、日、英三语自定义台本。
 - **内置 AI Agent 三语语音包：** 预置 60 条贴合人设的事件台词（10 类 Agent 生命周期事件 x 2 位启用角色 x 3 种语言），输出结构化 `manifest.json`，可直接对接 IDE Hook 或陪伴工具。
-- **日语原声跨语种零样本适配：** 支持 Apple Silicon 原生进程内 `mlx-cosyvoice`（`mlx-community/CosyVoice2-0.5B-8bit`，零 PyTorch，M4 推理快于实时）以及本地 `GPT-SoVITS`、`CosyVoice 2`、`Fish-Speech` HTTP 适配器（日语参考音 -> 中/日/英跨语种输出），并提供免版权的 `edge-tts`、`macos-say` 与 CI `mock` 后端。
+- **Apple Silicon 原生高表现力 MLX 与跨语种适配：** 内置基于 `mlx-audio` 的进程内 `mlx-qwen3-tts`（`Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit` 无需任何版权参考音即可实现富有呼吸感与戏剧张力的演绎，`Qwen3-TTS-12Hz-1.7B-Base-8bit` 支持本地 BYOR 零样本克隆；零 PyTorch，M4 推理快于实时），同时保留本地 `GPT-SoVITS`、`CosyVoice 2`、`Fish-Speech` HTTP 适配器与免版权 `edge-tts`、`macos-say`、`mock` 后端。
 - **统一音频母带与确定性交付：** 基于 `ffmpeg` 自动切首尾静音、执行 EBU R128 响度归一化（`-16 LUFS`、`-1.5 dBTP`）、导出 `wav`/`mp3`/`ogg`，原子写入并按 SHA-256 幂等缓存。
 - **大厂级合规门禁：** 自动化拦截隐私、密钥与版权音频/权重泄漏（`check_private.py`），校验双语 README、文档链接与规范一致性（`check_docs.py`）。
 
@@ -48,14 +48,14 @@ aichan-tts validate-scripts
 # 使用免版权后端生成中/日/英三语试听语音包
 aichan-tts build-pack --pack scripts/packs/agent_events.yaml --provider edge-tts --formats wav,mp3
 
-# 构建带分段情绪停顿与暖声母带的整轨长篇朗读配音
-aichan-tts build-pack --pack scripts/examples/charades_readme.yaml --provider edge-tts --formats wav,mp3 --stitch --vocal-warmth
-
-# 或初始化本地 BYOR 目录，放入个人非商用日语参考音频后用原生 Apple Silicon MLX CosyVoice2 合成
+# 使用 Apple Silicon 原生 MLX Qwen3-TTS VoiceDesign 演绎长篇旁白（零版权参考音依赖）
 pip install -e ".[mlx]"
+aichan-tts build-pack --pack scripts/examples/charades_readme_dramatic.yaml --provider mlx-qwen3-tts --formats wav,mp3 --stitch
+
+# 或初始化本地 BYOR 目录，放入个人非商用日语参考音频后启用 Qwen3-TTS Base 零样本克隆
 aichan-tts init-local-refs
 aichan-tts validate-refs --manifest refs_local/refs_manifest.yaml
-aichan-tts build-pack --pack scripts/examples/charades_readme.yaml --provider mlx-cosyvoice --refs-manifest refs_local/refs_manifest.yaml --formats wav,mp3 --stitch --vocal-warmth
+aichan-tts build-pack --pack scripts/examples/charades_readme_dramatic.yaml --provider mlx-qwen3-tts --mlx-mode voice-clone --refs-manifest refs_local/refs_manifest.yaml --formats wav,mp3 --stitch
 ```
 
 ## 进度

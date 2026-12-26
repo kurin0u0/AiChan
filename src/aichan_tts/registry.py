@@ -101,6 +101,7 @@ def _parse_character(path: Path) -> CharacterProfile:
     if not isinstance(base_speed, (int, float)) or not (0.5 <= float(base_speed) <= 2.0):
         raise AiChanError("E_SCHEMA_INVALID", f"{path.name}: base_speed must be in [0.5, 2.0]")
     persona_summary = _require_str(vp_raw, "persona_summary", f"{path.name}.voice_profile")
+    voice_design_persona = str(vp_raw.get("voice_design_persona") or persona_summary).strip()
 
     emotions_raw = vp_raw.get("emotions")
     if not isinstance(emotions_raw, dict) or default_emotion not in emotions_raw:
@@ -162,6 +163,7 @@ def _parse_character(path: Path) -> CharacterProfile:
         persona_summary=persona_summary,
         emotions=emotions,
         fallback_voices=fallback_voices,
+        voice_design_persona=voice_design_persona,
     )
     _enforce_attribution_compliance(profile, path.name)
     return profile
@@ -337,10 +339,12 @@ def load_voice_pack(path: Path, registry: CharacterRegistry | None = None) -> Vo
         rate_override = item.get("rate_override")
         pitch_override = item.get("pitch_override")
         volume_override = item.get("volume_override")
+        instruct_override = item.get("instruct_override")
         for opt_key, opt_val in (
             ("rate_override", rate_override),
             ("pitch_override", pitch_override),
             ("volume_override", volume_override),
+            ("instruct_override", instruct_override),
         ):
             if opt_val is not None and not isinstance(opt_val, str):
                 raise AiChanError("E_SCHEMA_INVALID", f"{ctx}: invalid {opt_key}")
@@ -357,6 +361,7 @@ def load_voice_pack(path: Path, registry: CharacterRegistry | None = None) -> Vo
                 rate_override=rate_override,
                 pitch_override=pitch_override,
                 volume_override=volume_override,
+                instruct_override=instruct_override,
             )
         )
 

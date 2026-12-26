@@ -217,12 +217,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_line.add_argument("--vocal-warmth", action="store_true", help="Apply warm close-mic vocal EQ")
     p_line.add_argument("--no-lexicon", action="store_true", help="Disable pronunciation lexicon")
     p_line.add_argument("--refs-manifest", default=None, help="Path to local BYOR refs_manifest.yaml")
-    p_line.add_argument("--model", default=None, help="Override MLX model repo ID (for mlx-cosyvoice)")
+    p_line.add_argument("--model", default=None, help="Override MLX model repo ID (for mlx-qwen3-tts)")
     p_line.add_argument(
         "--mlx-mode",
         default=None,
         choices=VALID_MLX_MODES,
-        help="CosyVoice inference mode: auto|instruct|zero-shot|cross-lingual",
+        help="Qwen3-TTS MLX mode: auto|voice-design|voice-clone",
     )
     p_line.add_argument("--endpoint", default=None, help="Override local HTTP provider endpoint")
     p_line.add_argument("--allow-remote", action="store_true", help="Allow non-loopback HTTP endpoint")
@@ -244,12 +244,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_pack.add_argument("--no-lexicon", action="store_true", help="Disable pronunciation lexicon")
     p_pack.add_argument("--force", action="store_true", help="Ignore idempotent cache and resynthesize")
     p_pack.add_argument("--refs-manifest", default=None, help="Path to local BYOR refs_manifest.yaml")
-    p_pack.add_argument("--model", default=None, help="Override MLX model repo ID (for mlx-cosyvoice)")
+    p_pack.add_argument("--model", default=None, help="Override MLX model repo ID (for mlx-qwen3-tts)")
     p_pack.add_argument(
         "--mlx-mode",
         default=None,
         choices=VALID_MLX_MODES,
-        help="CosyVoice inference mode: auto|instruct|zero-shot|cross-lingual",
+        help="Qwen3-TTS MLX mode: auto|voice-design|voice-clone",
     )
     p_pack.add_argument("--endpoint", default=None, help="Override local HTTP provider endpoint")
     p_pack.add_argument("--allow-remote", action="store_true", help="Allow non-loopback HTTP endpoint")
