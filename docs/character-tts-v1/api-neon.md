@@ -12,7 +12,7 @@
 | `aichan-tts init-local-refs` | 初始化本地 `.gitignore` 隔离的 `refs_local/` 目录与配置模板 | `--refs-dir refs_local` |
 | `aichan-tts validate-refs` | 校验本地 BYOR 日语参考音频的合规性与声学指标 | `--manifest refs_local/refs_manifest.yaml` |
 | `aichan-tts synth-line` | 通用单句配音合成（经过读音归一化与母带处理） | `--character`, `--lang` (`zh`/`ja`/`en`), `--text`, `--emotion`, `--provider`, `--out`, `--formats`, `--endpoint`, `--allow-remote`, `--refs-manifest` |
-| `aichan-tts build-pack` | 批量构建三语语音包并输出 `manifest.json` | `--pack`, `--out-dir`, `--provider`, `--characters`, `--langs`, `--events`, `--formats`, `--force`, `--endpoint`, `--allow-remote`, `--refs-manifest` |
+| `aichan-tts build-pack` | 批量构建三语语音包并输出 `manifest.json`（可选整轨朗读拼接） | `--pack`, `--out-dir`, `--provider`, `--characters`, `--langs`, `--events`, `--formats`, `--stitch`, `--vocal-warmth`, `--force`, `--endpoint`, `--allow-remote`, `--refs-manifest` |
 
 ## 2. Python 公共入口（`aichan_tts`）
 

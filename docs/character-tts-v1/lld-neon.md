@@ -20,12 +20,12 @@
 ## 2. 核心数据结构（`schemas.py`）
 
 - `VisualReference`: `repo`, `entry`, `original_author`, `attribution_text`, `license`, `excluded_sources: tuple[str, ...]`
-- `EmotionPreset`: `name`, `speed: float`, `instruct: str`, `ref_clip: str | None`
+- `EmotionPreset`: `name`, `speed: float`, `instruct: str`, `ref_clip: str | None`, `edge_rate: str | None`, `edge_pitch: str | None`, `edge_volume: str | None`
 - `CharacterProfile`: `id`, `display_name`, `model_family`, `status`, `enabled`, `feature_flag`, `visual_reference`, `archetype`, `source_ref_lang`, `supported_langs`, `default_emotion`, `base_speed`, `emotions`, `fallback_voices`
-- `VoiceLine`: `id`, `event`, `character`, `lang`, `emotion`, `text`
+- `VoiceLine`: `id`, `event`, `character`, `lang`, `emotion`, `text`, `pause_after_ms: int = 350`, `rate_override: str | None = None`, `pitch_override: str | None = None`, `volume_override: str | None = None`
 - `VoicePack`: `schema_version`, `pack_id`, `title`, `description`, `lines: tuple[VoiceLine, ...]`
 - `ReferenceAudioEntry`: `character`, `emotion`, `audio_path`, `prompt_lang`, `prompt_text`, `non_commercial_ack`
-- `MasteringConfig`: `target_lufs: float = -16.0`, `true_peak_db: float = -1.5`, `lra: float = 11.0`, `sample_rate: int = 24000`, `channels: int = 1`, `trim_silence: bool = True`, `formats: tuple[str, ...] = ("wav",)`
+- `MasteringConfig`: `target_lufs: float = -16.0`, `true_peak_db: float = -1.5`, `lra: float = 11.0`, `sample_rate: int = 24000`, `channels: int = 1`, `trim_silence: bool = True`, `vocal_warmth: bool = False`, `formats: tuple[str, ...] = ("wav",)`
 
 ## 3. 关键校验逻辑
 
@@ -76,4 +76,5 @@
 3. `line_id` 与 `pack_id` 入口均强制匹配 `LINE_ID_RE` 防止路径遍历；显式传入未知情绪名直接抛出 `E_SCHEMA_INVALID`；
 3. `manifest.json` 同样采用 `.tmp` + `os.replace()` 原子写入，并记录每条目的 `cache_key`：
    `sha256(json.dumps({"v": 1, "char": ..., "lang": ..., "emotion": ..., "norm_text": ..., "provider": ..., "speed": ..., "ref_sha256": ..., "mastering": ...}, sort_keys=True))`
-4. 二次运行若现有 `manifest.json` 中对应条目的 `cache_key` 一致且全部输出文件存在、实际 SHA-256 吻合且未指定 `--force`，直接复用并标记 `cached: true`。
+4. 二次运行若现有 `manifest.json` 中对应条目的 `cache_key` 一致且全部输出文件存在、实际 SHA-256 吻合且未指定 `--force`，直接复用并标记 `cached: true`；
+5. 长篇朗读拼接（`--stitch`）：按 `(character, lang)` 分组，给每段施加 `12ms` 淡入与 `15ms` 淡出防爆音，并按 `volume_override`/`edge_volume` 保留相对音量差（`gain_db`），再按 `pause_after_ms` 插入精确无损静音，整轨以宽动态范围（`LRA=14`）执行 `-16 LUFS` / `-1.5 dBTP` 归一化（启用 `--vocal-warmth` 时每段叠加 `75 Hz` 高通、`220 Hz +1.5 dB` 暖感与 `5.5 kHz -1.5 dB` 去齿音均衡），原子导出 `<pack_id>_full.<ext>` 并记入 `manifest.json` 的 `stitched_tracks`。

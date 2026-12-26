@@ -120,6 +120,7 @@ def _cmd_synth_line(args: argparse.Namespace) -> int:
         target_lufs=args.target_lufs,
         sample_rate=args.sample_rate,
         trim_silence=not args.no_trim,
+        vocal_warmth=args.vocal_warmth,
         formats=_parse_formats(args.formats),
     )
     result = synthesize_single_line(
@@ -145,6 +146,7 @@ def _cmd_build_pack(args: argparse.Namespace) -> int:
         target_lufs=args.target_lufs,
         sample_rate=args.sample_rate,
         trim_silence=not args.no_trim,
+        vocal_warmth=args.vocal_warmth,
         formats=_parse_formats(args.formats),
     )
     summary = build_voice_pack(
@@ -156,6 +158,7 @@ def _cmd_build_pack(args: argparse.Namespace) -> int:
         langs_filter=_parse_csv(args.langs),
         events_filter=_parse_csv(args.events),
         force=args.force,
+        stitch=args.stitch,
         refs_manifest=Path(args.refs_manifest) if args.refs_manifest else None,
         apply_lexicon=not args.no_lexicon,
         endpoint=args.endpoint,
@@ -165,6 +168,9 @@ def _cmd_build_pack(args: argparse.Namespace) -> int:
         f"built pack '{summary.pack_id}' via {summary.provider}: "
         f"total={summary.total}, synthesized={summary.synthesized}, cached={summary.cached}"
     )
+    for track_key, fmt_recs in summary.stitched_tracks.items():
+        for fmt, rec in fmt_recs.items():
+            print(f"stitched [{track_key}] ({fmt}): {summary.out_dir / rec.path} ({rec.duration_sec}s)")
     print(f"manifest: {summary.manifest_path}")
     return 0
 
@@ -204,6 +210,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_line.add_argument("--sample-rate", type=int, default=24000, help="Output sample rate in Hz")
     p_line.add_argument("--target-lufs", type=float, default=-16.0, help="EBU R128 loudness target")
     p_line.add_argument("--no-trim", action="store_true", help="Disable leading/trailing silence trimming")
+    p_line.add_argument("--vocal-warmth", action="store_true", help="Apply warm close-mic vocal EQ")
     p_line.add_argument("--no-lexicon", action="store_true", help="Disable pronunciation lexicon")
     p_line.add_argument("--refs-manifest", default=None, help="Path to local BYOR refs_manifest.yaml")
     p_line.add_argument("--endpoint", default=None, help="Override local HTTP provider endpoint")
@@ -221,6 +228,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_pack.add_argument("--sample-rate", type=int, default=24000, help="Output sample rate in Hz")
     p_pack.add_argument("--target-lufs", type=float, default=-16.0, help="EBU R128 loudness target")
     p_pack.add_argument("--no-trim", action="store_true", help="Disable silence trimming")
+    p_pack.add_argument("--vocal-warmth", action="store_true", help="Apply warm close-mic vocal EQ")
+    p_pack.add_argument("--stitch", action="store_true", help="Stitch ordered segments into full narration track")
     p_pack.add_argument("--no-lexicon", action="store_true", help="Disable pronunciation lexicon")
     p_pack.add_argument("--force", action="store_true", help="Ignore idempotent cache and resynthesize")
     p_pack.add_argument("--refs-manifest", default=None, help="Path to local BYOR refs_manifest.yaml")

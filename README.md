@@ -48,6 +48,9 @@ aichan-tts validate-scripts
 # Build tri-lingual preview voice pack with copyright-free provider
 aichan-tts build-pack --pack scripts/packs/agent_events.yaml --provider edge-tts --formats wav,mp3
 
+# Build emotionally choreographed long-form narration stitched into one mastered track
+aichan-tts build-pack --pack scripts/examples/charades_readme.yaml --provider edge-tts --formats wav,mp3 --stitch --vocal-warmth
+
 # Or initialize gitignored BYOR folder for local Japanese reference cloning
 aichan-tts init-local-refs
 aichan-tts validate-refs

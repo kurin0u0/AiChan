@@ -1,0 +1,313 @@
+schema_version: "1.0"
+pack_id: charades_readme
+title: "CharADEs README Manifesto Narration (Claude-chan · Makima Archetype)"
+description: "Emotionally choreographed narration of https://github.com/kurin0u0/CharADEs README.md (excluding the 2026-12-23 changelog section and bibliographic footnotes)."
+lines:
+  # ==================== Opening ====================
+  - id: s01_title
+    event: opening
+    character: claude
+    lang: zh
+    emotion: thesis
+    pause_after_ms: 650
+    rate_override: "-10%"
+    pitch_override: "-2Hz"
+    text: "CharADEs。"
+  - id: s02_tagline
+    event: opening
+    character: claude
+    lang: zh
+    emotion: vivid
+    pause_after_ms: 600
+    text: "你来比划，AI 来猜，猜对了，才写代码。"
+  - id: s03_subtitle
+    event: opening
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 1150
+    text: "一个像开视频会议一样用的 ADE，Agentic Development Environment。"
+
+  # ==================== Proposition 1 ====================
+  - id: s04_p1_thesis
+    event: prop_1
+    character: claude
+    lang: zh
+    emotion: thesis
+    pause_after_ms: 950
+    rate_override: "-15%"
+    pitch_override: "-3Hz"
+    volume_override: "-3%"
+    text: "“对于不可说的东西，我们必须保持沉默。”"
+  - id: s05_p1_1
+    event: prop_1
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 520
+    text: "《逻辑哲学论》结束在这一句，我们从这一句开始。"
+  - id: s06_p1_2
+    event: prop_1
+    character: claude
+    lang: zh
+    emotion: vivid
+    pause_after_ms: 1100
+    text: "它恰好也是 charades，你比划我猜的第一条规则：不许说话。不同的是，游戏里的人闭上嘴以后，会开始比划。"
+
+  # ==================== Proposition 2 ====================
+  - id: s07_p2_thesis
+    event: prop_2
+    character: claude
+    lang: zh
+    emotion: thesis
+    pause_after_ms: 780
+    text: "曾经有人想要一种语言，每句话只有一个意思。"
+  - id: s08_p2_1
+    event: prop_2
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 480
+    text: "弗雷格和罗素想造出它。年轻的维特根斯坦说，凡是能说的，都能说清楚。"
+  - id: s09_p2_2
+    event: prop_2
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 520
+    text: "这个愿望没能了结哲学，却在机器身上实现了，我们叫它编程语言。"
+  - id: s10_p2_3
+    event: prop_2
+    character: claude
+    lang: zh
+    emotion: turning_point
+    pause_after_ms: 1150
+    text: "从那以后，人想让机器做一件事，得先学会像逻辑一样说话。没学会的人，想做的东西，就一直留在脑子里。"
+
+  # ==================== Proposition 3 ====================
+  - id: s11_p3_thesis
+    event: prop_3
+    character: claude
+    lang: zh
+    emotion: punchline
+    pause_after_ms: 850
+    rate_override: "-12%"
+    text: "动摇它的，是一个手势。"
+  - id: s12_p3_1a
+    event: prop_3
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 360
+    text: "据马尔科姆回忆，有一天，维特根斯坦坚持说，命题和它描述的东西，必须有同样的逻辑形式。"
+  - id: s13_p3_1b
+    event: prop_3
+    character: claude
+    lang: zh
+    emotion: vivid
+    pause_after_ms: 320
+    text: "经济学家斯拉法用指尖从下巴底下往外一扫——那不勒斯人拿这个动作表示嫌弃——问他："
+  - id: s14_p3_1c
+    event: prop_3
+    character: claude
+    lang: zh
+    emotion: punchline
+    pause_after_ms: 820
+    rate_override: "-5%"
+    pitch_override: "+1Hz"
+    text: "“这个的逻辑形式是什么？”"
+  - id: s15_p3_2a
+    event: prop_3
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 450
+    text: "维特根斯坦后来在《哲学研究》的序言里说，书中最要紧的想法，得益于斯拉法多年的批评。"
+  - id: s16_p3_2b
+    event: prop_3
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 1150
+    text: "书里换了一种看法：一个词的意思，多半就是它的用法。用法不光是嘴上的事，他说的“语言游戏”，是语言加上和它织在一起的活动。"
+
+  # ==================== Proposition 4 ====================
+  - id: s17_p4_thesis
+    event: prop_4
+    character: claude
+    lang: zh
+    emotion: thesis
+    pause_after_ms: 850
+    text: "今天，机器已经搬进了《哲学研究》，我们对它说话的方式，还留在《逻辑哲学论》里。"
+  - id: s18_p4_1
+    event: prop_4
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 460
+    text: "早期的 AI，几乎是拿《逻辑哲学论》当图纸：把世界写成事实，把事实写成符号，再按规则推下去。"
+  - id: s19_p4_2
+    event: prop_4
+    character: claude
+    lang: zh
+    emotion: vivid
+    pause_after_ms: 550
+    text: "大语言模型拐了和维特根斯坦一样的弯。它不从定义开始，从用法开始，读我们怎么说话，于是学会了说话。"
+  - id: s20_p4_3
+    event: prop_4
+    character: claude
+    lang: zh
+    emotion: turning_point
+    pause_after_ms: 1100
+    text: "可是摆在我们面前的，还是一个空白的输入框，请你把需求描述清楚。"
+
+  # ==================== Proposition 5 ====================
+  - id: s21_p5_thesis
+    event: prop_5
+    character: claude
+    lang: zh
+    emotion: thesis
+    pause_after_ms: 800
+    text: "描述写得再长，也圈不出你要的那一个。"
+  - id: s22_p5_1
+    event: prop_5
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 560
+    text: "总有无数个程序符合它的每一个字，却不是你要的。再补一条解释也没用，解释自己也悬在半空。这不怪模型笨，也不怪你嘴笨，描述就是这样一种东西。"
+  - id: s23_p5_2a
+    event: prop_5
+    character: claude
+    lang: zh
+    emotion: vivid
+    pause_after_ms: 420
+    text: "人和人之间是怎么弄懂的？两个人站在广场上，一个说：“你就大概站这儿。”"
+  - id: s24_p5_2b
+    event: prop_5
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 680
+    text: "这话不精确，对方却听懂了，因为他说的时候，手往那儿指了一下。"
+  - id: s25_p5_3
+    event: prop_5
+    character: claude
+    lang: zh
+    emotion: punchline
+    pause_after_ms: 1150
+    rate_override: "-11%"
+    text: "不精确，不等于没有用。输入框拿走的，正是那只手。"
+
+  # ==================== Proposition 6 ====================
+  - id: s26_p6_thesis
+    event: prop_6
+    character: claude
+    lang: zh
+    emotion: thesis
+    pause_after_ms: 850
+    rate_override: "-9%"
+    pitch_override: "-1Hz"
+    text: "CharADEs，想把那只手还给你。"
+  - id: s27_p6_1
+    event: prop_6
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 550
+    text: "哲学讲了七十多年语言游戏，还差一个谁都能上手的实验。AI 会听、会看、会写代码了，我们却多半只让它读字。两边各差一步，差的是同一步。"
+  - id: s28_p6_2
+    event: prop_6
+    character: claude
+    lang: zh
+    emotion: vivid
+    pause_after_ms: 540
+    text: "打开摄像头，共享屏幕，说个大概，指给它看。它把猜到的写成一张短短的 Spec，你点头，它才动代码。做出来不对，你就对着实物说“不是这个”，再来一轮。"
+  - id: s29_p6_3
+    event: prop_6
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 560
+    text: "猜了几轮才对，是数得出来的。“它懂没懂我”，从此不再只是一个哲学问题。"
+  - id: s30_p6_4
+    event: prop_6
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 680
+    text: "手势同样会被误解，任何指认都可以有别的解释，所以要紧的是比划之后那一下点头。维特根斯坦说，语言要能用来交流，人们不但得在定义上一致，还得在判断上一致。Spec 管前一半，预览管后一半。"
+  - id: s31_p6_5a
+    event: prop_6
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 520
+    text: "有人会说，你真正想要的东西就像康德的物自体，它在那儿，别人够得着的只有表象。"
+  - id: s32_p6_5b
+    event: prop_6
+    character: claude
+    lang: zh
+    emotion: turning_point
+    pause_after_ms: 480
+    text: "这个比喻对了一半。"
+  - id: s33_p6_5c
+    event: prop_6
+    character: claude
+    lang: zh
+    emotion: punchline
+    pause_after_ms: 420
+    rate_override: "-11%"
+    text: "物自体不会摇头。"
+  - id: s34_p6_5d
+    event: prop_6
+    character: claude
+    lang: zh
+    emotion: punchline
+    pause_after_ms: 1350
+    rate_override: "-6%"
+    pitch_override: "-2Hz"
+    text: "你会。"
+
+  # ==================== Proposition 7 ====================
+  - id: s35_p7_thesis
+    event: prop_7
+    character: claude
+    lang: zh
+    emotion: thesis
+    pause_after_ms: 1500
+    rate_override: "-14%"
+    pitch_override: "-2Hz"
+    text: "凡是说不清的，都可以比划。"
+
+  # ==================== Intimate Epilogue ====================
+  - id: s36_epilogue_1
+    event: epilogue
+    character: claude
+    lang: zh
+    emotion: intimate
+    pause_after_ms: 680
+    rate_override: "-10%"
+    pitch_override: "-3Hz"
+    volume_override: "-8%"
+    text: "两年前我写过一篇随想，嫌语言不够精确，连感情都说不清楚。"
+  - id: s37_epilogue_2
+    event: epilogue
+    character: claude
+    lang: zh
+    emotion: intimate
+    pause_after_ms: 720
+    rate_override: "-11%"
+    pitch_override: "-3Hz"
+    volume_override: "-8%"
+    text: "那时我以为，出路是把话说得更精确。"
+  - id: s38_epilogue_3
+    event: epilogue
+    character: claude
+    lang: zh
+    emotion: intimate
+    pause_after_ms: 850
+    rate_override: "-13%"
+    pitch_override: "-3Hz"
+    volume_override: "-10%"
+    text: "现在，我在做一个不用把话说精确的工具。"

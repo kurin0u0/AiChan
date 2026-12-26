@@ -119,11 +119,27 @@ def _parse_character(path: Path) -> CharacterProfile:
         ref_clip = emo_cfg.get("ref_clip")
         if ref_clip is not None and not isinstance(ref_clip, str):
             raise AiChanError("E_SCHEMA_INVALID", f"{path.name}: emotion '{emo_name}' invalid ref_clip")
+        edge_rate = emo_cfg.get("edge_rate")
+        edge_pitch = emo_cfg.get("edge_pitch")
+        edge_volume = emo_cfg.get("edge_volume")
+        for opt_key, opt_val in (
+            ("edge_rate", edge_rate),
+            ("edge_pitch", edge_pitch),
+            ("edge_volume", edge_volume),
+        ):
+            if opt_val is not None and not isinstance(opt_val, str):
+                raise AiChanError(
+                    "E_SCHEMA_INVALID",
+                    f"{path.name}: emotion '{emo_name}' invalid {opt_key}",
+                )
         emotions[emo_name] = EmotionPreset(
             name=emo_name,
             speed=float(spd),
             instruct=instruct,
             ref_clip=ref_clip,
+            edge_rate=edge_rate,
+            edge_pitch=edge_pitch,
+            edge_volume=edge_volume,
         )
 
     fallback_voices = vp_raw.get("fallback_voices", {})
@@ -312,6 +328,23 @@ def load_voice_pack(path: Path, registry: CharacterRegistry | None = None) -> Vo
                     f"{ctx}: unknown emotion '{emotion}' for character '{character}'",
                 )
 
+        pause_raw = item.get("pause_after_ms", 350)
+        if not isinstance(pause_raw, int) or isinstance(pause_raw, bool) or not (0 <= pause_raw <= 5000):
+            raise AiChanError(
+                "E_SCHEMA_INVALID",
+                f"{ctx}: pause_after_ms must be integer in [0, 5000]",
+            )
+        rate_override = item.get("rate_override")
+        pitch_override = item.get("pitch_override")
+        volume_override = item.get("volume_override")
+        for opt_key, opt_val in (
+            ("rate_override", rate_override),
+            ("pitch_override", pitch_override),
+            ("volume_override", volume_override),
+        ):
+            if opt_val is not None and not isinstance(opt_val, str):
+                raise AiChanError("E_SCHEMA_INVALID", f"{ctx}: invalid {opt_key}")
+
         lines.append(
             VoiceLine(
                 id=line_id,
@@ -320,6 +353,10 @@ def load_voice_pack(path: Path, registry: CharacterRegistry | None = None) -> Vo
                 lang=lang,
                 emotion=emotion,
                 text=text.strip(),
+                pause_after_ms=pause_raw,
+                rate_override=rate_override,
+                pitch_override=pitch_override,
+                volume_override=volume_override,
             )
         )
 

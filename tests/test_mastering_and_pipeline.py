@@ -167,3 +167,31 @@ def test_security_and_edge_cases_path_traversal_emotion_and_opus_rate(tmp_path: 
     assert res.files["wav"].sample_rate == 44100
     assert res.files["ogg"].sample_rate == 48000
 
+
+def test_longform_charades_narration_stitch_and_warmth_eq(tmp_path: Path) -> None:
+    pack_yaml = repo_root() / "scripts" / "examples" / "charades_readme.yaml"
+    summary = build_voice_pack(
+        pack_path=pack_yaml,
+        out_dir=tmp_path / "narr",
+        provider_name="mock",
+        events_filter={"opening", "prop_7", "epilogue"},
+        stitch=True,
+        mastering=MasteringConfig(formats=("wav", "mp3"), vocal_warmth=True),
+    )
+    assert summary.total == 7
+    assert "claude/zh" in summary.stitched_tracks
+    stitched_wav = summary.out_dir / summary.stitched_tracks["claude/zh"]["wav"].path
+    stitched_mp3 = summary.out_dir / summary.stitched_tracks["claude/zh"]["mp3"].path
+    assert stitched_wav.is_file()
+    assert stitched_mp3.is_file()
+    # Stitched duration must exceed the sum of pauses alone (~5.6s) + spoken audio.
+    assert summary.stitched_tracks["claude/zh"]["wav"].duration_sec > 7.0
+    manifest = json.loads(summary.manifest_path.read_text(encoding="utf-8"))
+    assert "claude/zh" in manifest["stitched_tracks"]
+    # Verify pronunciation fixes applied to CharADEs README lines.
+    opening_norm = {item["id"]: item["normalized_text"] for item in manifest["items"]}
+    assert "比画" in opening_norm["s02_tagline"]
+    assert "A D E" in opening_norm["s03_subtitle"]
+    assert "Charades" in opening_norm["s01_title"]
+
+

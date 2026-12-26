@@ -19,6 +19,9 @@ class SynthesisRequest:
     raw_text: str
     normalized_text: str
     reference: ValidatedReference | None = None
+    rate_override: str | None = None
+    pitch_override: str | None = None
+    volume_override: str | None = None
 
 
 @dataclass(frozen=True)

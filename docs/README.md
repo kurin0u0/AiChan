@@ -37,6 +37,7 @@
 - [PR #1 治理基线与契约单自审记录（Neon）](04-reviews/pr-01-governance-and-contract-review-neon.md)
 - [PR #2 核心管线与三语语音包自审记录（Neon）](04-reviews/pr-02-tts-core-and-voicepacks-review-neon.md)
 - [PR #3 本地 E2E 验收与预发交付自审记录（Neon）](04-reviews/pr-03-e2e-and-release-prep-review-neon.md)
+- [PR #4 长篇朗读韵律、暖声母带与 CharADEs 配音优化自审记录（Neon）](04-reviews/pr-04-longform-narration-review-neon.md)
 
 ## 05 交付与发布报告
 
