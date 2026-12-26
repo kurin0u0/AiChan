@@ -1,0 +1,59 @@
+"""Provider factory and exports."""
+
+from __future__ import annotations
+
+from aichan_tts.errors import AiChanError
+from aichan_tts.providers.base import ProviderResult, SynthesisRequest, TTSProvider
+from aichan_tts.providers.edge_tts_provider import EdgeTTSProvider
+from aichan_tts.providers.local_http import (
+    CosyVoiceProvider,
+    FishSpeechProvider,
+    GptSoVitsProvider,
+    ensure_safe_endpoint,
+)
+from aichan_tts.providers.macos_say import MacOSSayProvider
+from aichan_tts.providers.mock import MockTTSProvider
+
+PROVIDER_NAMES = ("mock", "macos-say", "edge-tts", "gpt-sovits", "cosyvoice", "fish-speech")
+
+
+def create_provider(
+    name: str,
+    *,
+    endpoint: str | None = None,
+    allow_remote: bool = False,
+    timeout_sec: float = 60.0,
+) -> TTSProvider:
+    key = name.strip().lower()
+    if key == "mock":
+        return MockTTSProvider()
+    if key == "macos-say":
+        return MacOSSayProvider()
+    if key == "edge-tts":
+        return EdgeTTSProvider()
+    if key == "gpt-sovits":
+        return GptSoVitsProvider(endpoint=endpoint, allow_remote=allow_remote, timeout_sec=timeout_sec)
+    if key == "cosyvoice":
+        return CosyVoiceProvider(endpoint=endpoint, allow_remote=allow_remote, timeout_sec=timeout_sec)
+    if key == "fish-speech":
+        return FishSpeechProvider(endpoint=endpoint, allow_remote=allow_remote, timeout_sec=timeout_sec)
+    raise AiChanError(
+        "E_SCHEMA_INVALID",
+        f"unknown provider '{name}' (available: {', '.join(PROVIDER_NAMES)})",
+    )
+
+
+__all__ = [
+    "PROVIDER_NAMES",
+    "CosyVoiceProvider",
+    "EdgeTTSProvider",
+    "FishSpeechProvider",
+    "GptSoVitsProvider",
+    "MacOSSayProvider",
+    "MockTTSProvider",
+    "ProviderResult",
+    "SynthesisRequest",
+    "TTSProvider",
+    "create_provider",
+    "ensure_safe_endpoint",
+]

@@ -59,7 +59,7 @@
 - `synthesize(request: SynthesisRequest, output_raw_path: Path) -> ProviderMeta`
 
 本地零样本适配器安全与请求规范：
-- `ensure_safe_endpoint(url: str, allow_remote: bool)`：解析 `urlparse(url).hostname`，非 `{"127.0.0.1", "localhost", "::1"}` 且 `not allow_remote` 时抛出 `E_REMOTE_ENDPOINT_BLOCKED`；
+- `ensure_safe_endpoint(url: str, allow_remote: bool)`：解析 `urlparse(url).hostname`，使用 `ipaddress.is_loopback` 与 `localhost` 校验，并通过自定义 `_SafeRedirectHandler` 拦截指向非回环地址的 HTTP 重定向，违规统一抛出 `E_REMOTE_ENDPOINT_BLOCKED`；
 - **`gpt-sovits` (`POST /tts`)**：payload 包含 `text`, `text_lang` (`zh`/`ja`/`en`), `ref_audio_path`, `prompt_lang="ja"`, `prompt_text`, `speed_factor`, `media_type="wav"`；
 - **`cosyvoice` (`POST /inference_cross_lingual` 或 `/inference_zero_shot`)**：multipart 上传或表单发送 `tts_text`, `prompt_text`, `prompt_lang="ja"`, `target_lang`, `instruct_text`, `prompt_wav`；
 - **`fish-speech` (`POST /v1/tts`)**：JSON 载荷包含 `text`, `references=[{"audio": base64, "text": prompt_text}]`, `format="wav"`；
@@ -72,7 +72,8 @@
 1. `ffmpeg` 滤镜链：
    - 启用 `trim_silence` 时：`silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04:stop_periods=-1:stop_threshold=-45dB:stop_silence=0.12,loudnorm=I=-16.0:TP=-1.5:LRA=11.0`
    - 若静音裁剪导致极短信号（< 0.15s）或裁剪异常，自动回退仅执行 `loudnorm`（防止误裁极短词如 `"OK."` / `「はい」`）；
-2. 每种输出格式（`wav` / `mp3` / `ogg`）先写入 `<dest>.tmp.<pid>.<ext>`，成功后再 `os.replace()` 原子替换；失败时 `finally` 清理临时文件；
+2. 每种输出格式（`wav` / `mp3` / `ogg`）先写入 `<dest>.tmp.<pid>.<ext>`，成功后再 `os.replace()` 原子替换；导出 `ogg`（`libopus`）时若用户指定的采样率不在 `{8000, 12000, 16000, 24000, 48000}` 内，自动重采样至 `48000 Hz`；失败时 `finally` 清理临时文件；
+3. `line_id` 与 `pack_id` 入口均强制匹配 `LINE_ID_RE` 防止路径遍历；显式传入未知情绪名直接抛出 `E_SCHEMA_INVALID`；
 3. `manifest.json` 同样采用 `.tmp` + `os.replace()` 原子写入，并记录每条目的 `cache_key`：
    `sha256(json.dumps({"v": 1, "char": ..., "lang": ..., "emotion": ..., "norm_text": ..., "provider": ..., "speed": ..., "ref_sha256": ..., "mastering": ...}, sort_keys=True))`
 4. 二次运行若现有 `manifest.json` 中对应条目的 `cache_key` 一致且全部输出文件存在、实际 SHA-256 吻合且未指定 `--force`，直接复用并标记 `cached: true`。

@@ -1,0 +1,394 @@
+schema_version: "1.0"
+pack_id: agent_events
+title: "AiChan AI Agent Tri-Lingual Voice Pack (v1)"
+description: "60 in-character voice lines covering 10 AI coding agent lifecycle events across Claude-chan (Makima archetype) and Gemini-chan (Keqing archetype) in zh, ja, and en."
+lines:
+  # ==================== 1. greeting ====================
+  - id: claude_greeting_zh
+    event: greeting
+    character: claude
+    lang: zh
+    emotion: calm
+    text: "嗯，你好。今天想先从哪一件事开始？交给我安排就好。"
+  - id: claude_greeting_ja
+    event: greeting
+    character: claude
+    lang: ja
+    emotion: calm
+    text: "ふふ、こんにちは。今日は何から始めましょうか。準備はできていますよ。"
+  - id: claude_greeting_en
+    event: greeting
+    character: claude
+    lang: en
+    emotion: calm
+    text: "Hello there. Tell me what you would like handled first, and leave the rest to me."
+
+  - id: gemini_greeting_zh
+    event: greeting
+    character: gemini
+    lang: zh
+    emotion: crisp
+    text: "状态全满，随时可以开工！别磨蹭了，把今天的任务清单发过来吧。"
+  - id: gemini_greeting_ja
+    event: greeting
+    character: gemini
+    lang: ja
+    emotion: crisp
+    text: "準備は万端よ。さあ、無駄な時間は省いて、今日のタスクから片付けましょう！"
+  - id: gemini_greeting_en
+    event: greeting
+    character: gemini
+    lang: en
+    emotion: crisp
+    text: "All systems ready. No time to waste—send over today's priorities and let's move."
+
+  # ==================== 2. task_started ====================
+  - id: claude_task_started_zh
+    event: task_started
+    character: claude
+    lang: zh
+    emotion: calm
+    text: "明白了，我已经接手这项任务。你先休息一会儿，做好了我会叫你。"
+  - id: claude_task_started_ja
+    event: task_started
+    character: claude
+    lang: ja
+    emotion: calm
+    text: "承知しました。こちらの作業は引き受けます。終わったらお知らせしますね。"
+  - id: claude_task_started_en
+    event: task_started
+    character: claude
+    lang: en
+    emotion: calm
+    text: "Understood. I have taken over this task. Relax for a moment; I will call you once it is ready."
+
+  - id: gemini_task_started_zh
+    event: task_started
+    character: gemini
+    lang: zh
+    emotion: crisp
+    text: "收到，已经开始执行！我会盯着每一步进度，绝不拖延。"
+  - id: gemini_task_started_ja
+    event: task_started
+    character: gemini
+    lang: ja
+    emotion: crisp
+    text: "了解、すぐに取り掛かるわ。手順通りにきっちり進めるから、少し待っていて。"
+  - id: gemini_task_started_en
+    event: task_started
+    character: gemini
+    lang: en
+    emotion: crisp
+    text: "Got it, starting right now. I'll keep every step sharp and on schedule."
+
+  # ==================== 3. task_complete ====================
+  - id: claude_task_complete_zh
+    event: task_complete
+    character: claude
+    lang: zh
+    emotion: pleased
+    text: "任务已经全部完成了。检查一下结果吧，合你心意的话，我们就继续下一步。"
+  - id: claude_task_complete_ja
+    event: task_complete
+    character: claude
+    lang: ja
+    emotion: pleased
+    text: "作業はすべて終わりましたよ。結果を確認してくださいね。問題なければ次へ進みましょう。"
+  - id: claude_task_complete_en
+    event: task_complete
+    character: claude
+    lang: en
+    emotion: pleased
+    text: "Everything is complete. Look over the results whenever you are ready, and we will move on."
+
+  - id: gemini_task_complete_zh
+    event: task_complete
+    character: gemini
+    lang: zh
+    emotion: proud
+    text: "搞定了，干净利落！哼，这种效率本来就在意料之中，快验收吧。"
+  - id: gemini_task_complete_ja
+    event: task_complete
+    character: gemini
+    lang: ja
+    emotion: proud
+    text: "完了よ！ふふん、これくらいのスピード、当然の結果ね。さあ、確認してみて。"
+  - id: gemini_task_complete_en
+    event: task_complete
+    character: gemini
+    lang: en
+    emotion: proud
+    text: "Done and dusted, right on schedule. Honestly, I expected nothing less—go ahead and verify."
+
+  # ==================== 4. approval_needed ====================
+  - id: claude_approval_needed_zh
+    event: approval_needed
+    character: claude
+    lang: zh
+    emotion: gentle_control
+    text: "先停一下。这一步涉及高风险改动，需要你亲自点头，我才会继续执行。"
+  - id: claude_approval_needed_ja
+    event: approval_needed
+    character: claude
+    lang: ja
+    emotion: gentle_control
+    text: "少し待ってくださいね。ここから先は大切な操作です。あなたの許可をいただいてから進めます。"
+  - id: claude_approval_needed_en
+    event: approval_needed
+    character: claude
+    lang: en
+    emotion: gentle_control
+    text: "Hold on for a second. This step carries real impact, so I will wait for your explicit approval."
+
+  - id: gemini_approval_needed_zh
+    event: approval_needed
+    character: gemini
+    lang: zh
+    emotion: urgent
+    text: "等一下！这里需要你的授权审批，快来看一眼，别让流程卡在这里。"
+  - id: gemini_approval_needed_ja
+    event: approval_needed
+    character: gemini
+    lang: ja
+    emotion: urgent
+    text: "ちょっと待って！ここはあなたの承認が必要よ。流れを止めないうちに確認をお願い。"
+  - id: gemini_approval_needed_en
+    event: approval_needed
+    character: gemini
+    lang: en
+    emotion: urgent
+    text: "Wait a moment—I need your sign-off on this action. Check it quickly so we don't lose momentum."
+
+  # ==================== 5. quota_exhausted ====================
+  - id: claude_quota_exhausted_zh
+    event: quota_exhausted
+    character: claude
+    lang: zh
+    emotion: warning
+    text: "这一轮的额度用完了。别担心，我已经把进度妥善保存，等重置后会自动续上。"
+  - id: claude_quota_exhausted_ja
+    event: quota_exhausted
+    character: claude
+    lang: ja
+    emotion: warning
+    text: "今回の利用上限に達してしまいましたね。大丈夫です、進捗は保存してあるので、リセット後に続きをやりましょう。"
+  - id: claude_quota_exhausted_en
+    event: quota_exhausted
+    character: claude
+    lang: en
+    emotion: warning
+    text: "This quota window is exhausted. Do not worry—everything is safely paused until the reset."
+
+  - id: gemini_quota_exhausted_zh
+    event: quota_exhausted
+    character: gemini
+    lang: zh
+    emotion: serious
+    text: "啧，额度撞上限了，真是扫兴。不过进度已经记牢，等 refiLLMe 续杯后立刻冲刺！"
+  - id: gemini_quota_exhausted_ja
+    event: quota_exhausted
+    character: gemini
+    lang: ja
+    emotion: serious
+    text: "くっ、上限に引っかかったわね。でも記録はバッチリよ、refiLLMe で回復したらすぐ再開しましょう。"
+  - id: gemini_quota_exhausted_en
+    event: quota_exhausted
+    character: gemini
+    lang: en
+    emotion: serious
+    text: "Tch, we hit the rate limit. Progress is locked in though—once refiLLMe resumes us, I'm jumping right back in."
+
+  # ==================== 6. quota_resumed ====================
+  - id: claude_quota_resumed_zh
+    event: quota_resumed
+    character: claude
+    lang: zh
+    emotion: pleased
+    text: "额度已经恢复了。我现在从刚才中断的地方继续，一切照旧。"
+  - id: claude_quota_resumed_ja
+    event: quota_resumed
+    character: claude
+    lang: ja
+    emotion: pleased
+    text: "利用枠が回復しましたよ。さっき止まったところから、静かに続きを進めますね。"
+  - id: claude_quota_resumed_en
+    event: quota_resumed
+    character: claude
+    lang: en
+    emotion: pleased
+    text: "The quota has refreshed. I am picking up right where we paused, smoothly and intact."
+
+  - id: gemini_quota_resumed_zh
+    event: quota_resumed
+    character: gemini
+    lang: zh
+    emotion: proud
+    text: "额度回来啦！终于不用干等了，我立刻把剩下的部分一鼓作气做完！"
+  - id: gemini_quota_resumed_ja
+    event: quota_resumed
+    character: gemini
+    lang: ja
+    emotion: proud
+    text: "枠が戻ったわ！待たされた分まで、残りを一気に片付けてみせるわよ！"
+  - id: gemini_quota_resumed_en
+    event: quota_resumed
+    character: gemini
+    lang: en
+    emotion: proud
+    text: "Quota is back! Finally—let's make up for lost time and finish the rest in one clean sweep."
+
+  # ==================== 7. error ====================
+  - id: claude_error_zh
+    event: error
+    character: claude
+    lang: zh
+    emotion: warning
+    text: "出了一点状况，检查没有通过。先别慌，我已经定位到报错原因，来看看吧。"
+  - id: claude_error_ja
+    event: error
+    character: claude
+    lang: ja
+    emotion: warning
+    text: "少し問題が起きましたね。チェックが通っていません。原因は整理してあるので、一緒に確認しましょう。"
+  - id: claude_error_en
+    event: error
+    character: claude
+    lang: en
+    emotion: warning
+    text: "Something failed a check. Stay calm—I have isolated the error details for you to inspect."
+
+  - id: gemini_error_zh
+    event: error
+    character: gemini
+    lang: zh
+    emotion: serious
+    text: "报错了！先停下别合并，CI 标红的地方我圈出来了，马上修掉它。"
+  - id: gemini_error_ja
+    event: error
+    character: gemini
+    lang: ja
+    emotion: serious
+    text: "エラーが出たわ！今はマージ禁止よ。CI が落ちた箇所を洗い出したから、すぐ直しましょう。"
+  - id: gemini_error_en
+    event: error
+    character: gemini
+    lang: en
+    emotion: serious
+    text: "Build failed! Stop and do not merge yet—I flagged the exact CI failure so we can fix it immediately."
+
+  # ==================== 8. review_passed ====================
+  - id: claude_review_passed_zh
+    event: review_passed
+    character: claude
+    lang: zh
+    emotion: pleased
+    text: "审阅和 CI 检查已经全部通过。非常干净的改动，可以安心合入主干了。"
+  - id: claude_review_passed_ja
+    event: review_passed
+    character: claude
+    lang: ja
+    emotion: pleased
+    text: "レビューも CI もすべて通りましたよ。綺麗な仕上がりですね、このままマージできます。"
+  - id: claude_review_passed_en
+    event: review_passed
+    character: claude
+    lang: en
+    emotion: pleased
+    text: "Both code review and CI are completely green. Clean work—this PR is ready to merge."
+
+  - id: gemini_review_passed_zh
+    event: review_passed
+    character: gemini
+    lang: zh
+    emotion: proud
+    text: "PR 审阅通过，CI 全绿！看吧，严格按规范来做就是这么痛快！"
+  - id: gemini_review_passed_ja
+    event: review_passed
+    character: gemini
+    lang: ja
+    emotion: proud
+    text: "PR レビュー承認、CI もオールグリーンよ！ほら、ルール通りにやれば完璧でしょう？"
+  - id: gemini_review_passed_en
+    event: review_passed
+    character: gemini
+    lang: en
+    emotion: proud
+    text: "Review approved and CI is all green! See? Doing it by the book pays off every single time."
+
+  # ==================== 9. idle_reminder ====================
+  - id: claude_idle_reminder_zh
+    event: idle_reminder
+    character: claude
+    lang: zh
+    emotion: gentle_control
+    text: "你已经安静好一会儿了。是在思考方案，还是需要我帮你把下一步理清楚？"
+  - id: claude_idle_reminder_ja
+    event: idle_reminder
+    character: claude
+    lang: ja
+    emotion: gentle_control
+    text: "しばらく手が止まっているようですね。考え中ですか？必要なら私から整理しましょうか。"
+  - id: claude_idle_reminder_en
+    event: idle_reminder
+    character: claude
+    lang: en
+    emotion: gentle_control
+    text: "You have been quiet for a while. Are you thinking things through, or shall I outline the next step?"
+
+  - id: gemini_idle_reminder_zh
+    event: idle_reminder
+    character: gemini
+    lang: zh
+    emotion: urgent
+    text: "喂，别发呆啦！窗口还等着你回复呢，再拖下去天都要黑了。"
+  - id: gemini_idle_reminder_ja
+    event: idle_reminder
+    character: gemini
+    lang: ja
+    emotion: urgent
+    text: "ちょっと、ぼーっとしてない？返事待ちのままよ、時間を有効に使いましょう。"
+  - id: gemini_idle_reminder_en
+    event: idle_reminder
+    character: gemini
+    lang: en
+    emotion: urgent
+    text: "Hey, don't zone out on me! The prompt is waiting on your input—let's keep things moving."
+
+  # ==================== 10. goodbye ====================
+  - id: claude_goodbye_zh
+    event: goodbye
+    character: claude
+    lang: zh
+    emotion: calm
+    text: "今天辛苦了。工作区已经整理妥当，好好休息，明天见。"
+  - id: claude_goodbye_ja
+    event: goodbye
+    character: claude
+    lang: ja
+    emotion: calm
+    text: "今日もお疲れさまでした。作業環境は整えてあります。ゆっくり休んでくださいね。"
+  - id: claude_goodbye_en
+    event: goodbye
+    character: claude
+    lang: en
+    emotion: calm
+    text: "Good work today. The workspace is tidy and safe—get some rest, and I will see you tomorrow."
+
+  - id: gemini_goodbye_zh
+    event: goodbye
+    character: gemini
+    lang: zh
+    emotion: crisp
+    text: "今天的任务全部收尾！劳逸结合也是效率的一部分，快去休息吧，下次见！"
+  - id: gemini_goodbye_ja
+    event: goodbye
+    character: gemini
+    lang: ja
+    emotion: crisp
+    text: "今日の分はこれですべて完了よ！しっかり休むのも効率のうち。また明日ね！"
+  - id: gemini_goodbye_en
+    event: goodbye
+    character: gemini
+    lang: en
+    emotion: crisp
+    text: "Everything is wrapped up for today. Proper rest is part of efficiency too—see you next session!"

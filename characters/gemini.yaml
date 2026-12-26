@@ -1,0 +1,64 @@
+id: gemini
+display_name: Gemini 娘
+model_family: Google Gemini
+status: active
+enabled: true
+feature_flag: null
+visual_reference:
+  repo: https://github.com/lmy414/ai-chan-sheets
+  entry: "10_Gemini娘"
+  original_author: "ZipZipPipe（胖次狐）"
+  attribution_text: "角色形象与原始设定参考 ZipZipPipe（https://space.bilibili.com/4168597），设定图参考 lmy414/ai-chan-sheets #10（CC BY-NC-SA 4.0，署名、非商用）。"
+  license: "Non-commercial attribution required (ZipZipPipe / CC BY-NC-SA 4.0 sheets)"
+  excluded_sources: []
+voice_profile:
+  archetype: "Keqing (Genshin Impact, JP VA archetype)"
+  source_ref_lang: ja
+  supported_langs:
+    - zh
+    - ja
+    - en
+  default_emotion: crisp
+  base_speed: 1.04
+  persona_summary: "紫蓝长发四角星猫耳异色瞳的机敏少女，声线清亮干脆、吐字利落、极重效率与执行力，干完活带一点猫系小得意。"
+  emotions:
+    crisp:
+      speed: 1.04
+      instruct: "清亮干脆、干劲十足，节奏明快、吐字利落不拖泥带水。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+    proud:
+      speed: 1.06
+      instruct: "明快利落、带着一点意料之中的自信与轻快小得意，嘴上从不服输。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+    urgent:
+      speed: 1.05
+      instruct: "认真直率、轻微催促效率，清晰提醒别耽误进度。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+    serious:
+      speed: 1.00
+      instruct: "立刻收起玩笑，语调坚定清晰地报告异常并推动排查。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+  fallback_voices:
+    edge_tts:
+      zh:
+        voice: "zh-CN-XiaoyiNeural"
+        rate: "+5%"
+        pitch: "+4Hz"
+      ja:
+        voice: "ja-JP-NanamiNeural"
+        rate: "+6%"
+        pitch: "+6Hz"
+      en:
+        voice: "en-US-JennyNeural"
+        rate: "+5%"
+        pitch: "+4Hz"
+    macos_say:
+      zh:
+        voice: "Tingting"
+        rate: 195
+      ja:
+        voice: "Kyoko"
+        rate: 195
+      en:
+        voice: "Samantha"
+        rate: 195
