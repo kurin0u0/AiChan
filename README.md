@@ -21,7 +21,7 @@ AiChan is an open-source, compliance-first TTS dubbing pipeline and tri-lingual 
 
 - **General Character TTS Pipeline:** Batch-dub arbitrary `zh` / `ja` / `en` scripts with character presets, emotion tags, and a technical pronunciation lexicon (`API`, `PR`, `Token`, `GitHub`, `refiLLMe`, etc.).
 - **Built-in AI Agent Voice Pack:** 60 ready-to-synthesize lines (10 agent lifecycle events x 2 active characters x 3 languages) with structured `manifest.json` outputs for IDE hooks or companion tools.
-- **Cross-Lingual JP-Ref Zero-Shot Adapters:** Pluggable HTTP adapters for local `GPT-SoVITS`, `CosyVoice 2`, and `Fish-Speech` servers (Japanese source voice reference -> `zh` / `ja` / `en` output), plus copyright-free `edge-tts`, `macos-say`, and CI `mock` providers.
+- **Cross-Lingual JP-Ref Zero-Shot Adapters:** Native Apple Silicon MLX in-process `mlx-cosyvoice` (`mlx-community/CosyVoice2-0.5B-8bit`, zero PyTorch, faster than real time on M4) plus pluggable HTTP adapters for local `GPT-SoVITS`, `CosyVoice 2`, and `Fish-Speech` servers (Japanese reference -> `zh` / `ja` / `en`), alongside copyright-free `edge-tts`, `macos-say`, and CI `mock` providers.
 - **Broadcast-Style Audio Mastering:** Automated `ffmpeg` silence trimming, EBU R128 loudness normalization (`-16 LUFS`, `-1.5 dBTP`), multi-format export (`wav`, `mp3`, `ogg`), atomic writes, and SHA-256 idempotent caching.
 - **Big-Tech Compliance Gates:** Automated privacy, secret, and copyrighted-audio leak blocking (`check_private.py`), bilingual doc verification (`check_docs.py`), and full spec-driven documentation.
 
@@ -51,9 +51,11 @@ aichan-tts build-pack --pack scripts/packs/agent_events.yaml --provider edge-tts
 # Build emotionally choreographed long-form narration stitched into one mastered track
 aichan-tts build-pack --pack scripts/examples/charades_readme.yaml --provider edge-tts --formats wav,mp3 --stitch --vocal-warmth
 
-# Or initialize gitignored BYOR folder for local Japanese reference cloning
+# Or initialize gitignored BYOR folder and run native Apple Silicon MLX CosyVoice2 zero-shot cloning
+pip install -e ".[mlx]"
 aichan-tts init-local-refs
-aichan-tts validate-refs
+aichan-tts validate-refs --manifest refs_local/refs_manifest.yaml
+aichan-tts build-pack --pack scripts/examples/charades_readme.yaml --provider mlx-cosyvoice --refs-manifest refs_local/refs_manifest.yaml --formats wav,mp3 --stitch --vocal-warmth
 ```
 
 ## Roadmap

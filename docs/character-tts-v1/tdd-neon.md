@@ -31,3 +31,4 @@
 - 实现单 `#2`：已通过 `ruff check src tests tools`（`All checks passed!`）与 `pytest -v`（`22 passed`，覆盖角色署名、ChatGPT 暂缓封禁、60 条三语台词、读音词典、BYOR Git 追踪与削波校验、本地 HTTP 零样本适配器、SSRF 302 重定向阻断、路径遍历阻断与 FFmpeg 多格式母带/幂等缓存）。
 - E2E 单 `#3`：已完成本地全量三语语音包实测——`edge-tts` 生成 60 条（120 个 `wav`/`mp3` 文件）+ 二次执行 60/60 命中 SHA-256 缓存；`macos-say` 离线生成 4 条自定义对话 + 1 条 `synth-line` 冒烟；`ffmpeg ebur128` 抽检 6 条三语样本响度 `-15.8` 至 `-16.8 LUFS`、真峰值 `-1.5` 至 `-2.9 dBTP`；`git status` 确认 `dist/` 与 `refs_local/` 零泄漏。
 - 迭代单 `#4`：新增 `test_longform_charades_narration_stitch_and_warmth_eq`（`23 passed`）；完成 `CharADEs README` 38 段全篇配音实听与动态响度优化（全轨 `256.9s`、`-16.1 LUFS`、`-1.5 dBTP`、`LRA 3.5 LU`，二次重拼 `34/38` 命中缓存）。
+- 迭代单 `#5`：新增 `test_mlx_cosyvoice_provider_mode_routing_resampling_and_errors`（`24 passed`）；在 Apple M4 实机验证 `mlx-community/CosyVoice2-0.5B-8bit` 纯 MLX 零 PyTorch 加载（2.03s）与 RTF 0.75–0.78x 三语跨语种推理，复听修复长指令泄漏并确认 `aichan-tts --provider mlx-cosyvoice --stitch` 端到端通过。

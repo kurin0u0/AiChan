@@ -15,6 +15,7 @@ from aichan_tts.providers import (
     CosyVoiceProvider,
     FishSpeechProvider,
     GptSoVitsProvider,
+    MlxCosyVoiceProvider,
     MockTTSProvider,
     SynthesisRequest,
     ensure_safe_endpoint,
@@ -188,3 +189,111 @@ def test_zero_shot_http_adapters_send_ja_ref_and_handle_errors(tmp_path: Path) -
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_mlx_cosyvoice_provider_mode_routing_resampling_and_errors(tmp_path: Path) -> None:
+    import math
+    import subprocess
+    from types import SimpleNamespace
+
+    # Create a 44.1 kHz stereo reference clip to verify automatic 24 kHz mono resampling.
+    ref_44k = tmp_path / "ref_44k.wav"
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=frequency=260:sample_rate=44100:duration=3.5",
+            "-ac",
+            "2",
+            "-c:a",
+            "pcm_s16le",
+            str(ref_44k),
+        ],
+        check=True,
+        capture_output=True,
+    )
+    validated_ref = ValidatedReference(
+        entry=ReferenceAudioEntry("claude", "calm", ref_44k, "ja", "こんにちは。", True),
+        sha256="b" * 64,
+        duration_sec=3.5,
+        sample_rate=44100,
+        channels=2,
+        mean_volume_db=-18.0,
+        max_volume_db=-2.0,
+    )
+
+    calls: list[dict[str, Any]] = []
+    empty_mode = {"empty": False}
+
+    class FakeMlxModel:
+        sample_rate = 24000
+
+        def generate(self, **kwargs: Any):
+            calls.append(kwargs)
+            if empty_mode["empty"]:
+                return
+            samples = [0.2 * math.sin(2.0 * math.pi * 240.0 * i / 24000.0) for i in range(12000)]
+            yield SimpleNamespace(audio=samples)
+
+    provider = MlxCosyVoiceProvider(
+        model_id="mlx-community/CosyVoice2-0.5B-8bit",
+        mode="auto",
+        model_loader=lambda _mid: FakeMlxModel(),
+    )
+    reg = CharacterRegistry.load()
+    claude = reg.get("claude")
+
+    # 1. ja -> zh auto routes to instruct mode
+    req_zh = SynthesisRequest("c_zh", claude, "zh", claude.get_emotion("thesis"), "你好", "你好", validated_ref)
+    out_zh = tmp_path / "mlx_zh.wav"
+    res_zh = provider.synthesize(req_zh, out_zh)
+    assert out_zh.read_bytes().startswith(b"RIFF")
+    assert res_zh.metadata["mode"] == "instruct"
+    assert calls[-1]["ref_text"] is None
+    # Concise leak-safe CosyVoice2 prompt instead of verbose director notes.
+    assert calls[-1]["instruct_text"] == "用沉稳缓慢的语气说"
+    assert len(calls[-1]["instruct_text"]) <= 15
+    # Verify ref audio was resampled from 44.1kHz stereo (~3.5s) to 24kHz mono (~84000 samples).
+    assert 80000 <= len(calls[-1]["ref_audio"]) <= 88000
+
+    # 2. ja -> ja auto routes to zero-shot mode with Japanese ref_text
+    req_ja = SynthesisRequest("c_ja", claude, "ja", claude.get_emotion("calm"), "はい", "はい", validated_ref)
+    res_ja = provider.synthesize(req_ja, tmp_path / "mlx_ja.wav")
+    assert res_ja.metadata["mode"] == "zero-shot"
+    assert calls[-1]["ref_text"] == "こんにちは。"
+    assert calls[-1]["instruct_text"] is None
+
+    # 3. ja -> en auto routes to cross-lingual mode
+    req_en = SynthesisRequest("c_en", claude, "en", claude.get_emotion("calm"), "Hello", "Hello", validated_ref)
+    res_en = provider.synthesize(req_en, tmp_path / "mlx_en.wav")
+    assert res_en.metadata["mode"] == "cross-lingual"
+    assert calls[-1]["ref_text"] is None
+    assert calls[-1]["instruct_text"] is None
+
+    # 4. Missing reference raises E_REF_AUDIO_INVALID
+    req_noref = SynthesisRequest("c_no", claude, "zh", claude.get_emotion("calm"), "你好", "你好", None)
+    with pytest.raises(AiChanError) as err_ref:
+        provider.synthesize(req_noref, tmp_path / "no_ref.wav")
+    assert err_ref.value.code == "E_REF_AUDIO_INVALID"
+
+    # 5. Empty model output raises E_PROVIDER_ERROR without leaving corrupt file
+    empty_mode["empty"] = True
+    out_empty = tmp_path / "empty.wav"
+    with pytest.raises(AiChanError) as err_empty:
+        provider.synthesize(req_zh, out_empty)
+    assert err_empty.value.code == "E_PROVIDER_ERROR"
+    assert not out_empty.exists()
+
+    # 6. Invalid model id or mode rejected upfront
+    with pytest.raises(AiChanError) as err_mid:
+        MlxCosyVoiceProvider(model_id="bad model id!!!")
+    assert err_mid.value.code == "E_SCHEMA_INVALID"
+    with pytest.raises(AiChanError) as err_mode:
+        MlxCosyVoiceProvider(mode="invalid_mode")
+    assert err_mode.value.code == "E_SCHEMA_INVALID"
+
