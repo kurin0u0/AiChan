@@ -9,7 +9,7 @@
 | [02-design](02-design/) | 方案设计 | 角色人设声音设计、TTS 架构方案与选型对比 |
 | [03-specs](03-specs/) | 规范与契约 | 已定稿、可据以实现和验收的接口契约与数据合规规范 |
 | [04-reviews](04-reviews/) | 评审 | 同行评审与临时自审归档记录 |
-| `05-delivery` | 开发、交付与部署 | 预发/发布报告与交付清单（首次交付前建目录） |
+| [05-delivery](05-delivery/) | 开发、交付与部署 | 预发/发布报告与交付清单 |
 | `06-post-launch` | 上线后 | 上线后的评测分析与复盘（首次复盘时建目录） |
 
 ## 00 协作流程
@@ -36,6 +36,11 @@
 
 - [PR #1 治理基线与契约单自审记录（Neon）](04-reviews/pr-01-governance-and-contract-review-neon.md)
 - [PR #2 核心管线与三语语音包自审记录（Neon）](04-reviews/pr-02-tts-core-and-voicepacks-review-neon.md)
+- [PR #3 本地 E2E 验收与预发交付自审记录（Neon）](04-reviews/pr-03-e2e-and-release-prep-review-neon.md)
+
+## 05 交付与发布报告
+
+- [2026-12-26 角色配音管线 v1 预发交付报告（Neon）](05-delivery/releases/2026-12-26-character-tts-v1-pre-release-neon.md)
 
 ## 角色配音管线 v1（节点 `character-tts-v1`）
 
