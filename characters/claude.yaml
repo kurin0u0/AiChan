@@ -38,12 +38,57 @@ voice_profile:
       speed: 0.91
       instruct: "保持绝对冷静，略微低沉清晰地指出问题与风险，不惊慌不指责。"
       ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-9%"
+      edge_pitch: "-3Hz"
+      edge_volume: "-2%"
+    thesis:
+      speed: 0.88
+      instruct: "沉静笃定的哲学命题口吻，放慢节奏、略微压低声音，给听者留出思考空间。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-12%"
+      edge_pitch: "-3Hz"
+      edge_volume: "-2%"
+    narrative:
+      speed: 0.96
+      instruct: "温和从容的书卷系旁白，呼吸自然流畅、不拖泥带水。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-4%"
+      edge_pitch: "-2Hz"
+      edge_volume: "+0%"
+    vivid:
+      speed: 0.99
+      instruct: "略带轻柔笑意与画面感的生动讲述，语调轻抬但不张扬。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-1%"
+      edge_pitch: "+0Hz"
+      edge_volume: "+1%"
+    turning_point:
+      speed: 0.90
+      instruct: "轻微停顿蓄势，带一点洞察与克制的反讽意味，尾音沉落。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-9%"
+      edge_pitch: "-3Hz"
+      edge_volume: "-2%"
+    punchline:
+      speed: 0.91
+      instruct: "短促清晰、温柔而极具穿透力的点睛落点，收尾干脆留白。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-10%"
+      edge_pitch: "-2Hz"
+      edge_volume: "+0%"
+    intimate:
+      speed: 0.89
+      instruct: "最贴近耳边的轻声独白，坦诚、克制而温柔，音量略收。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-11%"
+      edge_pitch: "-3Hz"
+      edge_volume: "-5%"
   fallback_voices:
     edge_tts:
       zh:
         voice: "zh-CN-XiaoxiaoNeural"
-        rate: "-8%"
-        pitch: "-4Hz"
+        rate: "-5%"
+        pitch: "-2Hz"
       ja:
         voice: "ja-JP-NanamiNeural"
         rate: "-8%"

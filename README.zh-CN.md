@@ -48,6 +48,9 @@ aichan-tts validate-scripts
 # 使用免版权后端生成中/日/英三语试听语音包
 aichan-tts build-pack --pack scripts/packs/agent_events.yaml --provider edge-tts --formats wav,mp3
 
+# 构建带分段情绪停顿与暖声母带的整轨长篇朗读配音
+aichan-tts build-pack --pack scripts/examples/charades_readme.yaml --provider edge-tts --formats wav,mp3 --stitch --vocal-warmth
+
 # 或初始化本地 BYOR 目录，放入个人非商用日语参考音频后校验
 aichan-tts init-local-refs
 aichan-tts validate-refs

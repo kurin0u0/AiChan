@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import tempfile
+import wave
 from pathlib import Path
 
 from aichan_tts.errors import AiChanError
@@ -12,6 +14,11 @@ from aichan_tts.reference_validator import file_sha256
 from aichan_tts.schemas import SUPPORTED_FORMATS, MasteringConfig, OutputFileRecord
 
 MIN_TRIMMED_DURATION_SEC = 0.15
+VOCAL_WARMTH_EQ = (
+    "highpass=f=75,"
+    "equalizer=f=220:width_type=q:width=1.2:g=1.5,"
+    "equalizer=f=5500:width_type=q:width=2.0:g=-1.5"
+)
 
 
 def ffprobe_summary(path: Path) -> tuple[float, int, int]:
@@ -124,11 +131,12 @@ def master_audio(
             )
 
     loudnorm = f"loudnorm=I={config.target_lufs}:TP={config.true_peak_db}:LRA={config.lra}"
+    eq_prefix = f"{VOCAL_WARMTH_EQ}," if config.vocal_warmth else ""
     trim_filter = (
         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04:"
         "stop_periods=-1:stop_threshold=-45dB:stop_silence=0.12"
     )
-    active_filter = f"{trim_filter},{loudnorm}" if config.trim_silence else loudnorm
+    active_filter = f"{eq_prefix}{trim_filter},{loudnorm}" if config.trim_silence else f"{eq_prefix}{loudnorm}"
 
     # First produce a temporary mastered WAV to verify trim did not swallow ultra-short words.
     mastered_wav = dest_stem_path.parent / f".{dest_stem_path.name}.master.{os.getpid()}.wav"
@@ -136,7 +144,7 @@ def master_audio(
         _run_ffmpeg_export(raw_input_path, mastered_wav, "wav", active_filter, config)
         duration, _, _ = ffprobe_summary(mastered_wav)
         if config.trim_silence and duration < MIN_TRIMMED_DURATION_SEC:
-            _run_ffmpeg_export(raw_input_path, mastered_wav, "wav", loudnorm, config)
+            _run_ffmpeg_export(raw_input_path, mastered_wav, "wav", f"{eq_prefix}{loudnorm}", config)
 
         records: dict[str, OutputFileRecord] = {}
         for fmt in config.formats:
@@ -165,3 +173,85 @@ def master_audio(
         return records
     finally:
         mastered_wav.unlink(missing_ok=True)
+
+
+def _percent_volume_to_db(volume: str | None) -> float:
+    """Convert Edge-style relative volume strings (e.g. '-6%') into subtle mastering dB offsets."""
+    if not volume:
+        return 0.0
+    stripped = volume.strip()
+    if not stripped.endswith("%"):
+        return 0.0
+    try:
+        pct = float(stripped[:-1])
+    except ValueError:
+        return 0.0
+    # Map -10%..+10% gently to roughly -3.5 dB..+2.0 dB for natural narrative dynamics.
+    return max(-6.0, min(3.0, pct * 0.35))
+
+
+def stitch_narration(
+    segments: list[tuple[Path, int] | tuple[Path, int, float]],
+    dest_stem_path: Path,
+    out_root: Path,
+    config: MasteringConfig,
+) -> dict[str, OutputFileRecord]:
+    """Concatenate ordered audio segments with anti-click fades, relative gain, and pause_after_ms gaps."""
+    if not segments:
+        raise AiChanError("E_MASTERING_FAILED", "no segments supplied for narration stitching")
+
+    for fmt in config.formats:
+        if fmt not in SUPPORTED_FORMATS:
+            raise AiChanError(
+                "E_SCHEMA_INVALID",
+                f"unsupported output format '{fmt}' (expected one of {SUPPORTED_FORMATS})",
+            )
+
+    with tempfile.TemporaryDirectory(prefix="aichan_stitch_") as tmp_dir:
+        tmp_root = Path(tmp_dir)
+        joined_pcm = bytearray()
+
+        for idx, seg_spec in enumerate(segments):
+            if len(seg_spec) == 3:
+                seg_path, pause_ms, gain_db = seg_spec
+            else:
+                seg_path, pause_ms = seg_spec
+                gain_db = 0.0
+            if not seg_path.is_file():
+                raise AiChanError("E_MASTERING_FAILED", f"missing segment for stitch: {seg_path.name}")
+            seg_dur, _, _ = ffprobe_summary(seg_path)
+            fade_out_start = max(0.0, seg_dur - 0.015)
+            filters = [
+                "afade=t=in:st=0:d=0.012",
+                f"afade=t=out:st={fade_out_start:.3f}:d=0.015",
+            ]
+            if abs(gain_db) >= 0.1:
+                filters.append(f"volume={gain_db:.2f}dB")
+            norm_seg = tmp_root / f"seg_{idx:04d}.wav"
+            _run_ffmpeg_export(seg_path, norm_seg, "wav", ",".join(filters), config)
+            with wave.open(str(norm_seg), "rb") as w_in:
+                joined_pcm.extend(w_in.readframes(w_in.getnframes()))
+            if pause_ms > 0:
+                silence_frames = int(round((pause_ms / 1000.0) * config.sample_rate))
+                joined_pcm.extend(b"\x00\x00" * (silence_frames * config.channels))
+
+        stitched_raw = tmp_root / "stitched_raw.wav"
+        with wave.open(str(stitched_raw), "wb") as w_out:
+            w_out.setnchannels(config.channels)
+            w_out.setsampwidth(2)
+            w_out.setframerate(config.sample_rate)
+            w_out.writeframes(bytes(joined_pcm))
+
+        # Use wider LRA (14 LU) on the full track so intentional whisper-to-thesis dynamics survive mastering.
+        track_config = MasteringConfig(
+            target_lufs=config.target_lufs,
+            true_peak_db=config.true_peak_db,
+            lra=max(config.lra, 14.0),
+            sample_rate=config.sample_rate,
+            channels=config.channels,
+            trim_silence=False,
+            vocal_warmth=False,  # Segments already carry vocal warmth EQ if enabled
+            formats=config.formats,
+        )
+        return master_audio(stitched_raw, dest_stem_path, out_root, track_config)
+

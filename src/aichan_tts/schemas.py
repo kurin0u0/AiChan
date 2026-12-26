@@ -29,6 +29,9 @@ class EmotionPreset:
     speed: float
     instruct: str
     ref_clip: str | None = None
+    edge_rate: str | None = None
+    edge_pitch: str | None = None
+    edge_volume: str | None = None
 
 
 @dataclass(frozen=True)
@@ -71,6 +74,10 @@ class VoiceLine:
     lang: str
     emotion: str
     text: str
+    pause_after_ms: int = 350
+    rate_override: str | None = None
+    pitch_override: str | None = None
+    volume_override: str | None = None
 
 
 @dataclass(frozen=True)
@@ -112,6 +119,7 @@ class MasteringConfig:
     sample_rate: int = 24000
     channels: int = 1
     trim_silence: bool = True
+    vocal_warmth: bool = False
     formats: tuple[str, ...] = ("wav",)
 
     def as_dict(self) -> dict[str, Any]:
@@ -122,6 +130,7 @@ class MasteringConfig:
             "sample_rate": self.sample_rate,
             "channels": self.channels,
             "trim_silence": self.trim_silence,
+            "vocal_warmth": self.vocal_warmth,
             "formats": list(self.formats),
         }
 

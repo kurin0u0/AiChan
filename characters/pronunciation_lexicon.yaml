@@ -3,6 +3,7 @@ description: "Cross-lingual pronunciation hints for technical terms mixed into z
 languages:
   zh:
     API: "A P I"
+    ADE: "A D E"
     PR: "P R"
     CI: "C I"
     TTS: "T T S"
@@ -10,7 +11,10 @@ languages:
     SQL: "S Q L"
     JSON: "JSON"
     GitHub: "GitHub"
+    CharADEs: "Charades"
+    Spec: "spec"
     refiLLMe: "refill me"
+    比划: "比画"
     Opus: "Opus"
     Neon: "Neon"
     Astra: "Astra"

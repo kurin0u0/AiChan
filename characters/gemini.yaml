@@ -38,6 +38,51 @@ voice_profile:
       speed: 1.00
       instruct: "立刻收起玩笑，语调坚定清晰地报告异常并推动排查。"
       ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "+1%"
+      edge_pitch: "+2Hz"
+      edge_volume: "+0%"
+    thesis:
+      speed: 0.96
+      instruct: "坚定清晰、条理分明地抛出核心命题，收起多余修饰。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "-4%"
+      edge_pitch: "+2Hz"
+      edge_volume: "+0%"
+    narrative:
+      speed: 1.03
+      instruct: "清亮利落的现代讲述，节奏轻快紧凑。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "+3%"
+      edge_pitch: "+3Hz"
+      edge_volume: "+0%"
+    vivid:
+      speed: 1.06
+      instruct: "灵动鲜活、带一点猫系机敏与轻快节奏感。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "+6%"
+      edge_pitch: "+5Hz"
+      edge_volume: "+1%"
+    turning_point:
+      speed: 0.98
+      instruct: "语锋一转，干脆犀利地指出矛盾所在。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "-2%"
+      edge_pitch: "+2Hz"
+      edge_volume: "+0%"
+    punchline:
+      speed: 0.99
+      instruct: "利落果断、带一丝小得意地落下结论。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "-3%"
+      edge_pitch: "+4Hz"
+      edge_volume: "+1%"
+    intimate:
+      speed: 0.95
+      instruct: "放软平时锋利的语气，真诚坦率地轻声分享心迹。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "-6%"
+      edge_pitch: "+1Hz"
+      edge_volume: "-4%"
   fallback_voices:
     edge_tts:
       zh:

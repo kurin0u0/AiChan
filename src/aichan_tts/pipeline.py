@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from aichan_tts.errors import AiChanError
-from aichan_tts.mastering import master_audio
+from aichan_tts.mastering import _percent_volume_to_db, master_audio, stitch_narration
 from aichan_tts.providers import SynthesisRequest, TTSProvider, create_provider
 from aichan_tts.reference_validator import file_sha256, load_refs_manifest, validate_reference_entry
 from aichan_tts.registry import CharacterRegistry, load_voice_pack
@@ -44,6 +44,11 @@ class PackBuildSummary:
     synthesized: int
     cached: int
     items: tuple[SynthesisItemResult, ...]
+    stitched_tracks: dict[str, dict[str, OutputFileRecord]] = None  # type: ignore[assignment]
+
+    def __post_init__(self) -> None:
+        if self.stitched_tracks is None:
+            object.__setattr__(self, "stitched_tracks", {})
 
 
 def _compute_cache_key(
@@ -261,6 +266,7 @@ def build_voice_pack(
     langs_filter: set[str] | None = None,
     events_filter: set[str] | None = None,
     force: bool = False,
+    stitch: bool = False,
     refs_manifest: Path | None = None,
     registry: CharacterRegistry | None = None,
     lexicon: PronunciationLexicon | None = None,
@@ -302,6 +308,17 @@ def build_voice_pack(
         allow_remote=allow_remote,
     )
     active_mastering = mastering or MasteringConfig()
+    if stitch and "wav" not in active_mastering.formats:
+        active_mastering = MasteringConfig(
+            target_lufs=active_mastering.target_lufs,
+            true_peak_db=active_mastering.true_peak_db,
+            lra=active_mastering.lra,
+            sample_rate=active_mastering.sample_rate,
+            channels=active_mastering.channels,
+            trim_silence=active_mastering.trim_silence,
+            vocal_warmth=active_mastering.vocal_warmth,
+            formats=("wav", *active_mastering.formats),
+        )
     refs_index = _index_validated_refs(refs_manifest) if active_provider.requires_reference else {}
 
     pack_out_dir = out_dir / pack.pack_id
@@ -332,6 +349,9 @@ def build_voice_pack(
                 raw_text=raw_text,
                 normalized_text=normalized_text,
                 reference=ref,
+                rate_override=line.rate_override,
+                pitch_override=line.pitch_override,
+                volume_override=line.volume_override,
             )
             cache_key = _compute_cache_key(req, active_provider, active_mastering)
 
@@ -383,6 +403,28 @@ def build_voice_pack(
         for char_id, prof in sorted(used_profiles.items())
     }
 
+    stitched_tracks: dict[str, dict[str, OutputFileRecord]] = {}
+    if stitch:
+        line_by_id = {line.id: line for line in selected_lines}
+        grouped: dict[tuple[str, str], list[tuple[Path, int, float]]] = {}
+        for item in results:
+            wav_rec = item.files["wav"]
+            line = line_by_id[item.id]
+            emo_preset = used_profiles[item.character].get_emotion(item.emotion)
+            vol_spec = line.volume_override or emo_preset.edge_volume
+            gain_db = _percent_volume_to_db(vol_spec)
+            grouped.setdefault((item.character, item.lang), []).append(
+                (pack_out_dir / wav_rec.path, line.pause_after_ms, gain_db)
+            )
+        for (char_id, lang), segs in sorted(grouped.items()):
+            stem = pack_out_dir / char_id / lang / f"{pack.pack_id}_full"
+            stitched_tracks[f"{char_id}/{lang}"] = stitch_narration(
+                segs,
+                stem,
+                pack_out_dir,
+                active_mastering,
+            )
+
     manifest_payload = {
         "schema_version": "1.0",
         "pack_id": pack.pack_id,
@@ -397,6 +439,10 @@ def build_voice_pack(
             "synthesized": synthesized_count,
             "cached": cached_count,
         },
+        "stitched_tracks": {
+            key: {fmt: rec.as_dict() for fmt, rec in recs.items()}
+            for key, recs in stitched_tracks.items()
+        },
         "items": [item.as_dict() for item in results],
     }
     _atomic_write_json(manifest_path, manifest_payload)
@@ -410,4 +456,5 @@ def build_voice_pack(
         synthesized=synthesized_count,
         cached=cached_count,
         items=tuple(results),
+        stitched_tracks=stitched_tracks,
     )

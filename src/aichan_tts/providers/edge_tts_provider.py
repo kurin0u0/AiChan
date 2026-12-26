@@ -24,17 +24,34 @@ class EdgeTTSProvider(TTSProvider):
     name = "edge-tts"
     requires_reference = False
 
-    def _voice_params(self, request: SynthesisRequest) -> tuple[str, str, str]:
+    def _voice_params(self, request: SynthesisRequest) -> tuple[str, str, str, str]:
         defaults = DEFAULT_EDGE_VOICES[request.lang]
         cfg = (request.character.fallback_voices.get("edge_tts") or {}).get(request.lang) or {}
         voice = str(cfg.get("voice") or defaults["voice"])
-        rate = str(cfg.get("rate") or defaults["rate"])
-        pitch = str(cfg.get("pitch") or defaults["pitch"])
-        return voice, rate, pitch
+        rate = str(
+            request.rate_override
+            or request.emotion.edge_rate
+            or cfg.get("rate")
+            or defaults["rate"]
+        )
+        pitch = str(
+            request.pitch_override
+            or request.emotion.edge_pitch
+            or cfg.get("pitch")
+            or defaults["pitch"]
+        )
+        volume = str(request.volume_override or request.emotion.edge_volume or "+0%")
+        return voice, rate, pitch, volume
 
     def cache_signature(self, request: SynthesisRequest) -> dict[str, Any]:
-        voice, rate, pitch = self._voice_params(request)
-        return {"provider": self.name, "voice": voice, "rate": rate, "pitch": pitch}
+        voice, rate, pitch, volume = self._voice_params(request)
+        return {
+            "provider": self.name,
+            "voice": voice,
+            "rate": rate,
+            "pitch": pitch,
+            "volume": volume,
+        }
 
     def synthesize(self, request: SynthesisRequest, output_raw_path: Path) -> ProviderResult:
         try:
@@ -45,7 +62,7 @@ class EdgeTTSProvider(TTSProvider):
                 "edge-tts is not installed; install with `pip install -e '.[preview]'`",
             ) from exc
 
-        voice, rate, pitch = self._voice_params(request)
+        voice, rate, pitch, volume = self._voice_params(request)
         output_raw_path.parent.mkdir(parents=True, exist_ok=True)
         tmp_mp3 = output_raw_path.parent / f".{output_raw_path.name}.tmp.{os.getpid()}.mp3"
         tmp_wav = output_raw_path.parent / f".{output_raw_path.name}.tmp.{os.getpid()}.wav"
@@ -56,6 +73,7 @@ class EdgeTTSProvider(TTSProvider):
                 voice=voice,
                 rate=rate,
                 pitch=pitch,
+                volume=volume,
             )
             await comm.save(str(tmp_mp3))
 
@@ -100,5 +118,5 @@ class EdgeTTSProvider(TTSProvider):
         return ProviderResult(
             provider=self.name,
             raw_audio_path=output_raw_path,
-            metadata={"voice": voice, "rate": rate, "pitch": pitch},
+            metadata={"voice": voice, "rate": rate, "pitch": pitch, "volume": volume},
         )
