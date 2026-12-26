@@ -1,0 +1,51 @@
+name: 内部 · 数据需求单
+description: 需求缺少人设资料、发音词典或评测样本数据时开单
+title: "[数据] "
+body:
+  - type: input
+    id: requirement
+    attributes:
+      label: 所属需求
+      description: 需求 Issue 编号，例如 #1
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: 要什么数据
+      description: 范围、字段、数量、语种（zh/ja/en）与时效
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 来源与版权许可
+      description: 写明来源、许可协议、署名要求、能否公开入库。严禁将受版权保护的音频或权重纳入 Git
+    validations:
+      required: true
+  - type: input
+    id: annotation
+    attributes:
+      label: 标注与数据规范
+      description: 对应 docs/03-specs/data/ 下的文件名
+  - type: textarea
+    id: spot-check
+    attributes:
+      label: 抽检标准
+      description: 抽检条数与合格线；不合格重做
+    validations:
+      required: true
+  - type: textarea
+    id: delivery
+    attributes:
+      label: 交付物与版本号
+      description: 交付位置与分析报告路径（docs/01-requirements/data-reports/）
+  - type: checkboxes
+    id: compliance
+    attributes:
+      label: 合规核对
+      options:
+        - label: 来源条款与许可已核对并记录署名
+        - label: 清洗时已去重并剔除不安全字符或注入指令
+        - label: 确认无受版权保护的原作音频、声优干声或模型权重入库
+        - label: 确认无私人路径、邮箱、密钥或未脱敏会话日志
