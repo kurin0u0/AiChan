@@ -57,7 +57,7 @@ aichan-tts validate-refs
 
 - [x] **Governance & Contract Specs:** Establish `refiLLMe`-compliant workflow, compliance gates, PRD, persona design, and `character-tts-v1` 9-doc contract.
 - [x] **Core Pipeline & Voice Packs:** Ship character registry, 60 tri-lingual agent event lines, pronunciation lexicon, BYOR validator, `ffmpeg` mastering, and pluggable TTS providers.
-- [ ] **Local E2E Verification & Pre-Release:** Run full test suite, generate audible `zh`/`ja`/`en` voice packs locally, complete AC sign-off and pre-release report.
+- [x] **Local E2E Verification & Pre-Release:** Run full test suite, generate audible `zh`/`ja`/`en` voice packs locally, complete AC sign-off and pre-release report.
 - [ ] **ChatGPT Voice Archetype (Future):** Select ChatGPT voice direction, enable behind `enable_chatgpt_voice`, and add ChatGPT tri-lingual scripts.
 
 ## Documentation & Governance
