@@ -18,6 +18,10 @@ visual_reference:
   original_author: "ZipZipPipe（胖次狐）"
   attribution_text: "角色形象与原始设定参考 ZipZipPipe（lmy414/ai-chan-sheets #11），非商业使用并保留署名。"
   license: "CC BY-NC-SA 4.0 (sheets) / Non-commercial fan work"
+  accent_color: "#C4622D"       # 可选，6 位十六进制主题色锚（详见 ai-chan-visual-spec-neon.md）
+  canonical_anchors: []         # 可选，核对自上游设定板/提示词的核心视觉身份锚点列表
+  expression_map: {}            # 可选，TTS emotion -> 上游表情差分槽位映射
+  alternative_sources: []       # 可选，备选 MIT/社区来源登记（非主来源不混用）
   excluded_sources: []          # 例如 chatgpt 显式禁止 lmy414/ai-chan-sheets
 voice_profile:
   archetype: "Makima (Chainsaw Man)"

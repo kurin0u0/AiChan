@@ -2,7 +2,7 @@
 
 - 节点：`character-tts-v1`
 - 状态：契约定稿（2026-12-26）
-- 关联需求：[PRD](../01-requirements/prd-neon.md) · 人设设计：[persona-voice-design-neon.md](../02-design/character-voice/persona-voice-design-neon.md) · 技术方案：[tts-pipeline-proposal-neon.md](../02-design/architecture/tts-pipeline-proposal-neon.md)
+- 关联需求：[PRD](../01-requirements/prd-neon.md) · 人设设计：[persona-voice-design-neon.md](../02-design/character-voice/persona-voice-design-neon.md) · 形象规范与援引：[ai-chan-visual-spec-neon.md](../03-specs/character/ai-chan-visual-spec-neon.md) / [ai-chan-visual-citations-neon.md](../03-specs/character/ai-chan-visual-citations-neon.md) · 技术方案：[tts-pipeline-proposal-neon.md](../02-design/architecture/tts-pipeline-proposal-neon.md)
 
 ## 1. 目标与范围
 
@@ -37,7 +37,7 @@
 
 1. **绝不泄露版权资产**：`refs_local/`、`dist/`、`models/`、`*.wav`、`*.mp3`、`*.ogg`、`*.ckpt`、`*.pth`、`*.safetensors` 全部纳入 `.gitignore` 并由 `tools/repo/check_private.py` 强制拦截。
 2. **默认回环地址约束**：本地零样本 HTTP 适配器默认只允许请求 `127.0.0.1`、`localhost`、`::1`，防止错误配置造成隐私与参考音外泄（需显式 `--allow-remote` 才放行局域网/远端）。
-3. **来源署名严格隔离**：`claude`/`gemini` 锁定 `lmy414/ai-chan-sheets`（ZipZipPipe）；`chatgpt` 锁定 `chen-006/meow-ai-arena`（小叶子XIYZ / 喵了个猫了个咪了个猫）且显式禁止 `ai-chan-sheets`。
+3. **来源署名严格隔离**：`claude`/`gemini` 锁定 `lmy414/ai-chan-sheets`（ZipZipPipe）；`chatgpt` 锁定 `chen-006/meow-ai-arena`（小叶子XIYZ / 喵了个猫了个咪了个猫）且显式禁止 `ai-chan-sheets`。完整视觉锚点、表情差分映射与双仓援引清册见 [ai-chan-visual-spec-neon.md](../03-specs/character/ai-chan-visual-spec-neon.md) 与 [ai-chan-visual-citations-neon.md](../03-specs/character/ai-chan-visual-citations-neon.md)。
 
 ## 4. 目录与负责人
 

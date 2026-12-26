@@ -113,3 +113,60 @@ def test_custom_dialogue_example_pack_is_valid() -> None:
     )
     assert pack.pack_id == "custom_dialogue_demo"
     assert len(pack.lines) >= 4
+
+
+def test_visual_spec_anchors_expression_maps_and_citation_docs_sync() -> None:
+    registry = CharacterRegistry.load()
+
+    claude = registry.get("claude")
+    assert claude.visual_reference.accent_color == "#C4622D"
+    assert len(claude.visual_reference.canonical_anchors) >= 3
+    assert set(claude.visual_reference.expression_map) == set(claude.emotions)
+    assert any("meow-ai-arena" in src for src in claude.visual_reference.alternative_sources)
+
+    gemini = registry.get("gemini")
+    assert gemini.visual_reference.accent_color == "#7B5CD6"
+    assert len(gemini.visual_reference.canonical_anchors) >= 3
+    assert set(gemini.visual_reference.expression_map) == set(gemini.emotions)
+    assert any("meow-ai-arena" in src for src in gemini.visual_reference.alternative_sources)
+
+    chatgpt = registry.get("chatgpt")
+    assert chatgpt.visual_reference.accent_color == "#3FB984"
+    assert len(chatgpt.visual_reference.canonical_anchors) >= 2
+    assert set(chatgpt.visual_reference.expression_map) == set(chatgpt.emotions)
+
+    # Verify visual citations and spec documents carry both upstream repos and verbatim attributions.
+    root = repo_root()
+    for rel in (
+        "THIRD_PARTY_NOTICES.md",
+        "characters/LICENSE.md",
+        "docs/03-specs/character/ai-chan-visual-citations-neon.md",
+        "docs/03-specs/character/ai-chan-visual-spec-neon.md",
+    ):
+        text = (root / rel).read_text(encoding="utf-8")
+        assert "https://github.com/lmy414/ai-chan-sheets" in text, rel
+        assert "https://github.com/chen-006/meow-ai-arena" in text, rel
+        assert "ZipZipPipe" in text, rel
+        assert "角色形象设计参考：小叶子XIYZ；美术和制作：喵了个猫了个咪了个猫" in text, rel
+
+
+def test_invalid_visual_accent_color_and_unknown_expression_emotion_are_rejected(
+    tmp_path: Path,
+) -> None:
+    src = repo_root() / "characters" / "claude.yaml"
+    data = yaml.safe_load(src.read_text(encoding="utf-8"))
+    data["visual_reference"]["accent_color"] = "orange"
+    bad_color = tmp_path / "claude.yaml"
+    bad_color.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+
+    with pytest.raises(AiChanError) as exc_info:
+        CharacterRegistry.load(tmp_path)
+    assert exc_info.value.code == "E_SCHEMA_INVALID"
+
+    data = yaml.safe_load(src.read_text(encoding="utf-8"))
+    data["visual_reference"]["expression_map"]["nonexistent_emotion"] = "B01_表情_自然微笑"
+    bad_color.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+
+    with pytest.raises(AiChanError) as exc_info:
+        CharacterRegistry.load(tmp_path)
+    assert exc_info.value.code == "E_SCHEMA_INVALID"

@@ -11,6 +11,7 @@ import yaml
 from aichan_tts.errors import AiChanError
 from aichan_tts.schemas import (
     CHAR_ID_RE,
+    HEX_COLOR_RE,
     LINE_ID_RE,
     SUPPORTED_LANGS,
     CharacterProfile,
@@ -71,6 +72,44 @@ def _parse_character(path: Path) -> CharacterProfile:
     excluded_raw = vr_raw.get("excluded_sources", [])
     if not isinstance(excluded_raw, list) or not all(isinstance(x, str) for x in excluded_raw):
         raise AiChanError("E_SCHEMA_INVALID", f"{path.name}: excluded_sources must be list of strings")
+
+    accent_color = vr_raw.get("accent_color")
+    if accent_color is not None:
+        if not isinstance(accent_color, str) or not HEX_COLOR_RE.fullmatch(accent_color.strip()):
+            raise AiChanError(
+                "E_SCHEMA_INVALID",
+                f"{path.name}: accent_color must be a 6-digit hex color like '#C4622D'",
+            )
+        accent_color = accent_color.strip()
+
+    anchors_raw = vr_raw.get("canonical_anchors", [])
+    if not isinstance(anchors_raw, list) or not all(
+        isinstance(x, str) and x.strip() for x in anchors_raw
+    ):
+        raise AiChanError(
+            "E_SCHEMA_INVALID",
+            f"{path.name}: canonical_anchors must be a list of non-empty strings",
+        )
+
+    alt_sources_raw = vr_raw.get("alternative_sources", [])
+    if not isinstance(alt_sources_raw, list) or not all(
+        isinstance(x, str) and x.strip() for x in alt_sources_raw
+    ):
+        raise AiChanError(
+            "E_SCHEMA_INVALID",
+            f"{path.name}: alternative_sources must be a list of non-empty strings",
+        )
+
+    expr_map_raw = vr_raw.get("expression_map", {})
+    if not isinstance(expr_map_raw, dict) or not all(
+        isinstance(k, str) and k.strip() and isinstance(v, str) and v.strip()
+        for k, v in expr_map_raw.items()
+    ):
+        raise AiChanError(
+            "E_SCHEMA_INVALID",
+            f"{path.name}: expression_map must be a mapping of non-empty emotion -> expression strings",
+        )
+
     visual_ref = VisualReference(
         repo=_require_str(vr_raw, "repo", f"{path.name}.visual_reference"),
         entry=_require_str(vr_raw, "entry", f"{path.name}.visual_reference"),
@@ -78,6 +117,10 @@ def _parse_character(path: Path) -> CharacterProfile:
         attribution_text=_require_str(vr_raw, "attribution_text", f"{path.name}.visual_reference"),
         license=_require_str(vr_raw, "license", f"{path.name}.visual_reference"),
         excluded_sources=tuple(excluded_raw),
+        accent_color=accent_color,
+        canonical_anchors=tuple(x.strip() for x in anchors_raw),
+        expression_map={k.strip(): v.strip() for k, v in expr_map_raw.items()},
+        alternative_sources=tuple(x.strip() for x in alt_sources_raw),
     )
 
     vp_raw = raw.get("voice_profile")
@@ -146,6 +189,14 @@ def _parse_character(path: Path) -> CharacterProfile:
     fallback_voices = vp_raw.get("fallback_voices", {})
     if not isinstance(fallback_voices, dict):
         raise AiChanError("E_SCHEMA_INVALID", f"{path.name}: fallback_voices must be mapping")
+
+    unknown_expr_keys = sorted(set(visual_ref.expression_map) - set(emotions))
+    if unknown_expr_keys:
+        raise AiChanError(
+            "E_SCHEMA_INVALID",
+            f"{path.name}: visual_reference.expression_map references unknown emotions: "
+            f"{', '.join(unknown_expr_keys)}",
+        )
 
     profile = CharacterProfile(
         id=char_id,

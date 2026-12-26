@@ -4,6 +4,7 @@
 
 ## 未发布
 
+- 新增：编写独立 AI 娘形象第三方援引清单（`docs/03-specs/character/ai-chan-visual-citations-neon.md`）与视觉引用规范 Spec（`docs/03-specs/character/ai-chan-visual-spec-neon.md`），系统覆盖 `lmy414/ai-chan-sheets`（19 条目 / 23 套设定板）与 `chen-006/meow-ai-arena`（第 10 集立绘/差分/体素与第 11–15 集正式形象 v2 / GPT-6.3）；扩展 `VisualReference` Schema（`accent_color`、`canonical_anchors`、`expression_map`、`alternative_sources`）、CLI `list-characters --json` 输出与三角色 YAML 配置，新增 2 项契约单测保障视觉规格与双仓署名同步（#7，节点 character-tts-v1）
 - 变更：以基于上游 `mlx-audio` 的 Apple Silicon 原生 `mlx-qwen3-tts` 后端替换 `mlx-cosyvoice`（移除 `mlx-cosyvoice` 代码、`mlx-audio-plus` 与 PyTorch shim，支持 `Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit` 零版权参考音高表现力演绎与 `Qwen3-TTS-12Hz-1.7B-Base-8bit` BYOR 零样本克隆），新增角色 `voice_design_persona`、分镜 `instruct_override` 与 ADR 0006（#6，节点 character-tts-v1）
 - 新增：面向高表现力配音重编 9 幕《CharADEs》宣言台本 `scripts/examples/charades_readme_dramatic.yaml`，经 Apple M4 真机全篇实听与首幕杂音/音色复修后产出 `-16.1 LUFS` / `-1.5 dBTP` 整轨配音，并清理旧 `CosyVoice2` 缓存与平淡试听产物（#6，节点 character-tts-v1）
 - 新增：接入 Apple Silicon 原生零样本跨语种后端 `mlx-cosyvoice`（基于 `mlx-audio-plus` + `mlx-community/CosyVoice2-0.5B-8bit`，零 PyTorch 加载、自动 24 kHz 参考音重采样、`auto` 跨语种/情绪指令路由与进程级模型缓存），新增 `--model` / `--mlx-mode` 参数、可选依赖 `[mlx]` 与 ADR 0005（#5，节点 character-tts-v1）

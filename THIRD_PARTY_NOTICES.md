@@ -6,11 +6,16 @@ Third-party character design references, voice archetypes, and brand trademarks 
 
 ## 1. Character Visual & Persona References
 
+For the complete 19-entry / 23-sheet catalog of `ai-chan-sheets`, the full episode-10 & v2 portrait/expression/voxel inventory of `meow-ai-arena`, license-risk tiers, and emotion-to-expression bindings, see:
+
+- **Full Visual Citations & Attribution Registry**: [docs/03-specs/character/ai-chan-visual-citations-neon.md](docs/03-specs/character/ai-chan-visual-citations-neon.md)
+- **AI-Chan Character Visual Spec**: [docs/03-specs/character/ai-chan-visual-spec-neon.md](docs/03-specs/character/ai-chan-visual-spec-neon.md)
+
 | Character | Reference Source | Attribution & License Terms | Included Assets in This Repo |
 | --- | --- | --- | --- |
-| **Claude (Claude娘)** | [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) (`11_Claude娘_Anthropic`) | Character design & original illustration copyright belongs to **ZipZipPipe（胖次狐）** (<https://space.bilibili.com/4168597>). Reference sheet completions in `ai-chan-sheets` are non-commercial derivative works under `CC BY-NC-SA 4.0`. **Non-commercial use only; retain author attribution.** | Text persona metadata and external links only (no third-party artwork copied). |
-| **Gemini (Gemini娘)** | [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) (`10_Gemini娘`) | Character design & original illustration copyright belongs to **ZipZipPipe（胖次狐）** (<https://space.bilibili.com/4168597>). Reference sheet completions in `ai-chan-sheets` are non-commercial derivative works under `CC BY-NC-SA 4.0`. **Non-commercial use only; retain author attribution.** | Text persona metadata and external links only (no third-party artwork copied). |
-| **ChatGPT (GPT娘, voice deferred)** | [chen-006/meow-ai-arena](https://github.com/chen-006/meow-ai-arena#%E7%BD%B2%E5%90%8D%E4%B8%8E%E8%87%B4%E8%B0%A2) (`art/portraits/GPT_大_Astra.png`, `GPT_小_Sol.png`) | **角色形象设计参考：小叶子XIYZ；美术和制作：喵了个猫了个咪了个猫**（仓库：<https://github.com/chen-006/meow-ai-arena>，MIT 许可）。Explicitly does **not** use `ai-chan-sheets` GPT designs. | Text persona metadata and external links only; voice synthesis is disabled by default (`enable_chatgpt_voice=false`). |
+| **Claude (Claude娘)** | [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) (`11_Claude娘_Anthropic`) | Character design & original illustration copyright belongs to **ZipZipPipe（胖次狐）** (<https://space.bilibili.com/4168597>). Reference sheet completions in `ai-chan-sheets` (19 entries / 23 sheets total) are non-commercial derivative works under `CC BY-NC-SA 4.0`. **Non-commercial use only; retain author attribution.** | Text persona metadata, visual anchors, expression map, and external links only (no third-party artwork copied). |
+| **Gemini (Gemini娘)** | [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) (`10_Gemini娘`) | Character design & original illustration copyright belongs to **ZipZipPipe（胖次狐）** (<https://space.bilibili.com/4168597>). Reference sheet completions in `ai-chan-sheets` are non-commercial derivative works under `CC BY-NC-SA 4.0`. **Non-commercial use only; retain author attribution.** | Text persona metadata, visual anchors, expression map, and external links only (no third-party artwork copied). |
+| **ChatGPT (GPT娘, voice deferred)** | [chen-006/meow-ai-arena](https://github.com/chen-006/meow-ai-arena#%E7%BD%B2%E5%90%8D%E4%B8%8E%E8%87%B4%E8%B0%A2) (`art/portraits/GPT_大_Astra.png`, `GPT_小_Sol.png`, `art/v2/expressions/Astra/`, `art/v2/portraits/GPT63.png`) | **角色形象设计参考：小叶子XIYZ；美术和制作：喵了个猫了个咪了个猫**（仓库：<https://github.com/chen-006/meow-ai-arena>，第 10 集起新版立绘/差分/体素采用 MIT 许可；不含第 1–9 集旧图、原三视图与豆包原形象）。Explicitly does **not** use `ai-chan-sheets` GPT designs (`#02`, `#13`). | Text persona metadata, visual anchors, expression map, and external links only; voice synthesis is disabled by default (`enable_chatgpt_voice=false`). |
 
 ## 2. Voice Archetype & Zero-Shot BYOR Policy
 

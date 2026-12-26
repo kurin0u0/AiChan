@@ -10,6 +10,24 @@ visual_reference:
   original_author: "ZipZipPipe（胖次狐）"
   attribution_text: "角色形象与原始设定参考 ZipZipPipe（https://space.bilibili.com/4168597），设定图参考 lmy414/ai-chan-sheets #10（CC BY-NC-SA 4.0，署名、非商用）。"
   license: "Non-commercial attribution required (ZipZipPipe / CC BY-NC-SA 4.0 sheets)"
+  accent_color: "#7B5CD6"
+  canonical_anchors:
+    - "紫蓝色蓬松超长发与呆毛、红/金异色瞳（严禁左右镜像）"
+    - "紫蓝外粉内猫耳、猫尾、四角星徽记与发饰星饰"
+    - "露脐上衣、宽袖外披、短裤与衬裙、厚底鞋与长袜、金色腰链、大腿腿环"
+  expression_map:
+    crisp: "B01_表情_自然微笑"
+    proud: "B06_表情_闭眼轻笑"
+    urgent: "B05_表情_鼓腮"
+    serious: "B07_表情_认真"
+    thesis: "B07_表情_认真"
+    narrative: "B01_表情_自然微笑"
+    vivid: "B06_表情_闭眼轻笑"
+    turning_point: "B05_表情_鼓腮"
+    punchline: "B06_表情_闭眼轻笑"
+    intimate: "B04_表情_害羞"
+  alternative_sources:
+    - "https://github.com/chen-006/meow-ai-arena (art/portraits/Gemini_大.png, Gemini_小.png, art/v2/portraits/Gemini.png — MIT 备选，非主来源不混用)"
   excluded_sources: []
 voice_profile:
   archetype: "Keqing (Genshin Impact, JP VA archetype)"
