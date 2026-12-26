@@ -21,8 +21,8 @@
 
 - `VisualReference`: `repo`, `entry`, `original_author`, `attribution_text`, `license`, `excluded_sources: tuple[str, ...]`
 - `EmotionPreset`: `name`, `speed: float`, `instruct: str`, `ref_clip: str | None`, `edge_rate: str | None`, `edge_pitch: str | None`, `edge_volume: str | None`
-- `CharacterProfile`: `id`, `display_name`, `model_family`, `status`, `enabled`, `feature_flag`, `visual_reference`, `archetype`, `source_ref_lang`, `supported_langs`, `default_emotion`, `base_speed`, `emotions`, `fallback_voices`
-- `VoiceLine`: `id`, `event`, `character`, `lang`, `emotion`, `text`, `pause_after_ms: int = 350`, `rate_override: str | None = None`, `pitch_override: str | None = None`, `volume_override: str | None = None`
+- `CharacterProfile`: `id`, `display_name`, `model_family`, `status`, `enabled`, `feature_flag`, `visual_reference`, `archetype`, `source_ref_lang`, `supported_langs`, `default_emotion`, `base_speed`, `persona_summary`, `voice_design_persona`, `emotions`, `fallback_voices`
+- `VoiceLine`: `id`, `event`, `character`, `lang`, `emotion`, `text`, `pause_after_ms: int = 350`, `rate_override: str | None = None`, `pitch_override: str | None = None`, `volume_override: str | None = None`, `instruct_override: str | None = None`
 - `VoicePack`: `schema_version`, `pack_id`, `title`, `description`, `lines: tuple[VoiceLine, ...]`
 - `ReferenceAudioEntry`: `character`, `emotion`, `audio_path`, `prompt_lang`, `prompt_text`, `non_commercial_ack`
 - `MasteringConfig`: `target_lufs: float = -16.0`, `true_peak_db: float = -1.5`, `lra: float = 11.0`, `sample_rate: int = 24000`, `channels: int = 1`, `trim_silence: bool = True`, `vocal_warmth: bool = False`, `formats: tuple[str, ...] = ("wav",)`
@@ -66,7 +66,10 @@
 - **`mock`**：纯 Python `wave` 模块生成 24 kHz 16-bit PCM 谐波包络音频（根据角色与语种映射基频：`claude` 低沉温和 210–250 Hz，`gemini` 清亮明快 330–400 Hz，按文本长度动态确定 0.8–3.5s 时长，确保 `ffmpeg` 静音裁剪与 `-16 LUFS` 实测真实有效）；
 - **`macos-say`**：调用 `/usr/bin/say -v <voice> -r <rate> -o <tmp.aiff> -- <text>` 再由 `ffmpeg` 转 WAV；
 - **`edge-tts`**：异步调用 `edge_tts.Communicate(text, voice=..., rate=..., pitch=..., volume=...).save(tmp.mp3)`，随后送入统一 `ffmpeg` 母带链；
-- **`mlx-cosyvoice`**（Apple Silicon 原生 MLX，可选依赖 `[mlx]`）：通过 `mlx-audio-plus` 进程内加载 `mlx-community/CosyVoice2-0.5B-8bit`（可配 `CosyVoice3`），按进程级模型缓存避免重复加载；自动将本地 BYOR 日语参考音频经 `ffmpeg` 重采样为 24 kHz 单声道 `float32`；在 `--mlx-mode auto` 下按语种智能路由（`ja -> ja` 走 `zero-shot`，`ja -> zh` 且有情绪指令走 `instruct`，`ja -> en` 走 `cross-lingual`）；若本机未装 `torch` 则仅隔离上游未使用的离线转换脚本导入。
+- **`mlx-qwen3-tts`**（Apple Silicon 原生 MLX，可选依赖 `[mlx]`）：基于上游 `mlx-audio`（Apache 2.0，零 PyTorch）进程内运行；在 `--mlx-mode auto` 下按是否提供本地 BYOR 参考音频自动路由：
+  - 无参考音 -> `voice-design`（默认 `mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit`），拼接角色 `voice_design_persona` 与分镜 `instruct_override` / `emotion.instruct` 驱动富有戏剧张力的配音表演，全程无需任何受版权保护的参考音频；
+  - 有校验通过的 BYOR 参考音 -> `voice-clone`（默认 `mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit`），自动将参考音频经 `ffmpeg` 重采样为 24 kHz 单声道 `float32` 后执行跨语种克隆；
+  - 进程级模型缓存避免重复加载，缓存键精确纳入模型 ID、模式、语种、导演指令或参考音 SHA-256 与采样温度。
 
 ## 5. 音频母带与原子交付（`mastering.py` & `pipeline.py`）
 

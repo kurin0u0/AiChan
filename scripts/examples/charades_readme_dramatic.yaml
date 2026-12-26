@@ -1,0 +1,86 @@
+schema_version: "1.0"
+pack_id: charades_readme_dramatic
+title: "CharADEs README Manifesto — Expressive Dramatic Narration (Qwen3-TTS VoiceDesign)"
+description: "Paragraph-level expressive narration of https://github.com/kurin0u0/CharADEs README.md (skipping 2026-12-23 changelog & citations), crafted with vivid acting directions for Qwen3-TTS-12Hz-1.7B-VoiceDesign."
+lines:
+  - id: scene_01_opening
+    event: opening
+    character: claude
+    lang: zh
+    emotion: vivid
+    pause_after_ms: 950
+    instruct_override: "保持低沉丝绒般的成熟女性嗓音，语调从容笃定、略带迷人的笑意与锋芒，气息沉稳自然，像在安静的灯光下自信地揭开一场精彩演讲的开场，吐字清晰有力、收尾干净。"
+    text: "CharADEs：你来比划，AI 来猜，猜对了，才写代码！一个像开视频会议一样用的 ADE，Agentic Development Environment。"
+
+  - id: scene_02_prop1
+    event: prop_1
+    character: claude
+    lang: zh
+    emotion: thesis
+    pause_after_ms: 950
+    instruct_override: "开篇引述名句时低沉庄重、充满哲思压迫感，停顿呼吸后语调突然转入轻盈有趣的洞察，像抛出一记巧妙的反转，情绪鲜活自然。"
+    text: "“对于不可说的东西，我们必须保持沉默。”《逻辑哲学论》结束在这一句，我们从这一句开始。它恰好也是 charades，你比划我猜的第一条规则：不许说话！不同的是，游戏里的人闭上嘴以后，会开始比划。"
+
+  - id: scene_03_prop2
+    event: prop_2
+    character: claude
+    lang: zh
+    emotion: narrative
+    pause_after_ms: 900
+    instruct_override: "饱含历史纵深感地娓娓道来，语气起伏生动，讲到“我们叫它编程语言”时亮出锋芒，最后一句带着真切的惋惜与叹息感。"
+    text: "曾经有人想要一种语言，每句话只有一个意思。弗雷格和罗素想造出它，年轻的维特根斯坦说，凡是能说的，都能说清楚。这个愿望没能了结哲学，却在机器身上实现了，我们叫它编程语言。从那以后，人想让机器做一件事，得先学会像逻辑一样说话；没学会的人，想做的东西，就一直留在脑子里。"
+
+  - id: scene_04_prop3
+    event: prop_3
+    character: claude
+    lang: zh
+    emotion: vivid
+    pause_after_ms: 950
+    instruct_override: "首句掷地有声、充满戏剧张力，中间像讲一个精彩绝伦的现场故事般眉飞色舞，问出“这个的逻辑形式是什么”时带着犀利戏谑的挑衅感，随后沉稳有力地揭晓答案。"
+    text: "动摇它的，是一个手势！据马尔科姆回忆，有一天维特根斯坦坚持说，命题和它描述的东西必须有同样的逻辑形式。经济学家斯拉法用指尖从下巴底下往外一扫——那不勒斯人拿这个动作表示嫌弃——问他：“这个的逻辑形式是什么？”维特根斯坦后来在《哲学研究》的序言里说，书中最要紧的想法得益于斯拉法多年的批评。书里换了一种看法：一个词的意思，多半就是它的用法。用法不光是嘴上的事，他说的“语言游戏”，是语言加上和它织在一起的活动。"
+
+  - id: scene_05_prop4
+    event: prop_4
+    character: claude
+    lang: zh
+    emotion: turning_point
+    pause_after_ms: 900
+    instruct_override: "带着锐利的思辨对比和压抑不住的表达欲，前两句层层递进、节奏紧凑，最后一句突然顿住，用克制却极具冲击力的反讽语气点出荒诞现实。"
+    text: "今天，机器已经搬进了《哲学研究》，我们对它说话的方式，还留在《逻辑哲学论》里！早期的 AI 几乎是拿《逻辑哲学论》当图纸：把世界写成事实，把事实写成符号，再按规则推下去。大语言模型拐了和维特根斯坦一样的弯，它不从定义开始，从用法开始，读我们怎么说话，于是学会了说话。可是摆在我们面前的，还是一个空白的输入框，请你把需求描述清楚。"
+
+  - id: scene_06_prop5
+    event: prop_5
+    character: claude
+    lang: zh
+    emotion: punchline
+    pause_after_ms: 1000
+    instruct_override: "充满共鸣与说服力，说到“你就大概站这儿”时带出鲜活的日常口吻与画面感，最后两句层层拉高感染力，重音铿锵有力地砸在“正是那只手”上。"
+    text: "描述写得再长，也圈不出你要的那一个！总有无数个程序符合它的每一个字，却不是你要的。再补一条解释也没用，解释自己也悬在半空。这不怪模型笨，也不怪你嘴笨，描述就是这样一种东西。人和人之间是怎么弄懂的？两个人站在广场上，一个说：“你就大概站这儿。”这话不精确，对方却听懂了，因为他说的时候，手往那儿指了一下。不精确，不等于没有用！输入框拿走的，正是那只手。"
+
+  - id: scene_07_prop6_action
+    event: prop_6
+    character: claude
+    lang: zh
+    emotion: vivid
+    pause_after_ms: 850
+    instruct_override: "语气彻底亮起来，满怀热情与笃定的感染力，描绘打开摄像头和共享屏幕时节奏明快利落、画面感十足，充满创造者的兴奋与锋芒。"
+    text: "CharADEs，想把那只手还给你！哲学讲了七十多年语言游戏，还差一个谁都能上手的实验。AI 会听、会看、会写代码了，我们却多半只让它读字。两边各差一步，差的是同一步。打开摄像头，共享屏幕，说个大概，指给它看！它把猜到的写成一张短短的 Spec，你点头，它才动代码。做出来不对，你就对着实物说“不是这个”，再来一轮。猜了几轮才对，是数得出来的。“它懂没懂我”，从此不再只是一个哲学问题。"
+
+  - id: scene_08_prop6_climax
+    event: prop_7
+    character: claude
+    lang: zh
+    emotion: punchline
+    pause_after_ms: 1350
+    instruct_override: "全篇最巅峰的演讲高潮！前面清晰有力地铺垫逻辑，说到“这个比喻对了一半——物自体不会摇头，你会！”时带着笃定而迷人的笑意与强大爆发力，最后一句“凡是说不清的，都可以比划”铿锵回响、直击人心。"
+    text: "手势同样会被误解，任何指认都可以有别的解释，所以要紧的是比划之后那一下点头。维特根斯坦说，语言要能用来交流，人们不但得在定义上一致，还得在判断上一致。Spec 管前一半，预览管后一半。有人会说，你真正想要的东西就像康德的物自体，它在那儿，别人够得着的只有表象。这个比喻对了一半——物自体不会摇头，你会！凡是说不清的，都可以比划！"
+
+  - id: scene_09_epilogue
+    event: epilogue
+    character: claude
+    lang: zh
+    emotion: intimate
+    pause_after_ms: 900
+    volume_override: "-6%"
+    instruct_override: "突然褪去刚才演讲的全部锋芒，像深夜对着最信任的朋友轻声吐露心声。语气真挚动情、温柔克制又满怀热忱，句间有自然真实的呼吸和轻叹，尾句带着释然的微笑坚定收尾。"
+    text: "两年前我写过一篇随想，嫌语言不够精确，连感情都说不清楚。那时我以为，出路是把话说得更精确。现在，我在做一个不用把话说精确的工具。"

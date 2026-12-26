@@ -223,7 +223,11 @@ def synthesize_single_line(
         mlx_mode=mlx_mode,
     )
     active_mastering = mastering or MasteringConfig()
-    refs_index = _index_validated_refs(refs_manifest) if active_provider.requires_reference else {}
+    refs_index = (
+        _index_validated_refs(refs_manifest)
+        if (active_provider.requires_reference or refs_manifest is not None)
+        else {}
+    )
     ref = _pick_reference(refs_index, profile.id, emo.name, profile.default_emotion)
 
     req = SynthesisRequest(
@@ -327,7 +331,11 @@ def build_voice_pack(
             vocal_warmth=active_mastering.vocal_warmth,
             formats=("wav", *active_mastering.formats),
         )
-    refs_index = _index_validated_refs(refs_manifest) if active_provider.requires_reference else {}
+    refs_index = (
+        _index_validated_refs(refs_manifest)
+        if (active_provider.requires_reference or refs_manifest is not None)
+        else {}
+    )
 
     pack_out_dir = out_dir / pack.pack_id
     pack_out_dir.mkdir(parents=True, exist_ok=True)
@@ -360,6 +368,7 @@ def build_voice_pack(
                 rate_override=line.rate_override,
                 pitch_override=line.pitch_override,
                 volume_override=line.volume_override,
+                instruct_override=line.instruct_override,
             )
             cache_key = _compute_cache_key(req, active_provider, active_mastering)
 

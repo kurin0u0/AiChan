@@ -39,6 +39,7 @@
 - [PR #3 本地 E2E 验收与预发交付自审记录（Neon）](04-reviews/pr-03-e2e-and-release-prep-review-neon.md)
 - [PR #4 长篇朗读韵律、暖声母带与 CharADEs 配音优化自审记录（Neon）](04-reviews/pr-04-longform-narration-review-neon.md)
 - [PR #5 Apple Silicon 原生 `mlx-cosyvoice` 零样本后端自审记录（Neon）](04-reviews/pr-05-mlx-cosyvoice-provider-review-neon.md)
+- [PR #6 Apple Silicon 原生 `mlx-qwen3-tts` 高表现力配音后端自审记录（Neon）](04-reviews/pr-06-mlx-qwen3-tts-expressive-review-neon.md)
 
 ## 05 交付与发布报告
 
@@ -54,4 +55,5 @@
   - [0002 日语原声参考驱动中/日/英跨语种架构](adr/0002-cross-lingual-jp-ref-architecture-neon.md)
   - [0003 广播级响度母带与确定性清单交付](adr/0003-audio-mastering-and-deterministic-manifest-neon.md)
   - [0004 ChatGPT 形象来源隔离与声线暂缓开关](adr/0004-chatgpt-character-source-and-voice-deferral-neon.md)
-  - [0005 Apple Silicon 原生 MLX CosyVoice 零样本后端](adr/0005-mlx-cosyvoice-apple-silicon-provider-neon.md)
+  - [0005 Apple Silicon 原生 MLX CosyVoice 零样本后端（已替代）](adr/0005-mlx-cosyvoice-apple-silicon-provider-neon.md)
+  - [0006 以 Apple Silicon 原生 MLX Qwen3-TTS 替换 CosyVoice2-0.5B 后端](adr/0006-mlx-qwen3-tts-expressive-engine-neon.md)

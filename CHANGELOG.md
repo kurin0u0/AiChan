@@ -4,6 +4,8 @@
 
 ## 未发布
 
+- 变更：以基于上游 `mlx-audio` 的 Apple Silicon 原生 `mlx-qwen3-tts` 后端替换 `mlx-cosyvoice`（移除 `mlx-cosyvoice` 代码、`mlx-audio-plus` 与 PyTorch shim，支持 `Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit` 零版权参考音高表现力演绎与 `Qwen3-TTS-12Hz-1.7B-Base-8bit` BYOR 零样本克隆），新增角色 `voice_design_persona`、分镜 `instruct_override` 与 ADR 0006（#6，节点 character-tts-v1）
+- 新增：面向高表现力配音重编 9 幕《CharADEs》宣言台本 `scripts/examples/charades_readme_dramatic.yaml`，经 Apple M4 真机全篇实听与首幕杂音/音色复修后产出 `-16.1 LUFS` / `-1.5 dBTP` 整轨配音，并清理旧 `CosyVoice2` 缓存与平淡试听产物（#6，节点 character-tts-v1）
 - 新增：接入 Apple Silicon 原生零样本跨语种后端 `mlx-cosyvoice`（基于 `mlx-audio-plus` + `mlx-community/CosyVoice2-0.5B-8bit`，零 PyTorch 加载、自动 24 kHz 参考音重采样、`auto` 跨语种/情绪指令路由与进程级模型缓存），新增 `--model` / `--mlx-mode` 参数、可选依赖 `[mlx]` 与 ADR 0005（#5，节点 character-tts-v1）
 - 修复：实听拦截并修复 `CosyVoice2-0.5B` 接收长多句导演说明时将指令尾句念进语音的泄漏缺陷，引入简短防泄漏指令标准化表并补齐回归单测（#5，节点 character-tts-v1）
 - 新增：支持长篇朗读韵律编排（`pause_after_ms`、`rate_override`/`pitch_override`/`volume_override`、6 类叙事/命题/轻声独白情绪预设）、`--vocal-warmth` 暖声母带 EQ、`--stitch` 整轨防爆音拼接与段间相对动态增益保留；新增 `scripts/examples/charades_readme.yaml` 并完成实听多轮精修（#4，节点 character-tts-v1）

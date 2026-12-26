@@ -25,6 +25,8 @@ voice_profile:
   supported_langs: [zh, ja, en]
   default_emotion: calm
   base_speed: 0.94
+  persona_summary: "修长从容的橘发书卷系大姐姐..."
+  voice_design_persona: "一位二十五岁左右极具魅力与掌控感的成熟优雅女性..."  # 可选，供 Qwen3-TTS VoiceDesign 锁定声线画像
   emotions:
     calm:
       speed: 0.94
@@ -54,6 +56,8 @@ lines:
     character: claude
     lang: zh                    # zh | ja | en
     emotion: pleased
+    pause_after_ms: 350         # 可选，长篇拼接句间停顿毫秒数
+    instruct_override: null     # 可选，覆盖默认情绪导演指令（供 mlx-qwen3-tts VoiceDesign 使用）
     text: "任务已经完成了。检查一下结果，没问题的话我们就继续下一步。"
 ```
 

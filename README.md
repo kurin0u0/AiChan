@@ -21,7 +21,7 @@ AiChan is an open-source, compliance-first TTS dubbing pipeline and tri-lingual 
 
 - **General Character TTS Pipeline:** Batch-dub arbitrary `zh` / `ja` / `en` scripts with character presets, emotion tags, and a technical pronunciation lexicon (`API`, `PR`, `Token`, `GitHub`, `refiLLMe`, etc.).
 - **Built-in AI Agent Voice Pack:** 60 ready-to-synthesize lines (10 agent lifecycle events x 2 active characters x 3 languages) with structured `manifest.json` outputs for IDE hooks or companion tools.
-- **Cross-Lingual JP-Ref Zero-Shot Adapters:** Native Apple Silicon MLX in-process `mlx-cosyvoice` (`mlx-community/CosyVoice2-0.5B-8bit`, zero PyTorch, faster than real time on M4) plus pluggable HTTP adapters for local `GPT-SoVITS`, `CosyVoice 2`, and `Fish-Speech` servers (Japanese reference -> `zh` / `ja` / `en`), alongside copyright-free `edge-tts`, `macos-say`, and CI `mock` providers.
+- **Expressive Apple Silicon MLX & Cross-Lingual Adapters:** Native in-process `mlx-qwen3-tts` via `mlx-audio` (`Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit` for studio-grade emotional acting with zero copyrighted reference clips, plus `Qwen3-TTS-12Hz-1.7B-Base-8bit` for BYOR zero-shot cloning — zero PyTorch, faster than real time on M4), pluggable local HTTP adapters for `GPT-SoVITS`, `CosyVoice 2`, and `Fish-Speech`, and lightweight `edge-tts`, `macos-say`, and CI `mock` providers.
 - **Broadcast-Style Audio Mastering:** Automated `ffmpeg` silence trimming, EBU R128 loudness normalization (`-16 LUFS`, `-1.5 dBTP`), multi-format export (`wav`, `mp3`, `ogg`), atomic writes, and SHA-256 idempotent caching.
 - **Big-Tech Compliance Gates:** Automated privacy, secret, and copyrighted-audio leak blocking (`check_private.py`), bilingual doc verification (`check_docs.py`), and full spec-driven documentation.
 
@@ -48,14 +48,14 @@ aichan-tts validate-scripts
 # Build tri-lingual preview voice pack with copyright-free provider
 aichan-tts build-pack --pack scripts/packs/agent_events.yaml --provider edge-tts --formats wav,mp3
 
-# Build emotionally choreographed long-form narration stitched into one mastered track
-aichan-tts build-pack --pack scripts/examples/charades_readme.yaml --provider edge-tts --formats wav,mp3 --stitch --vocal-warmth
-
-# Or initialize gitignored BYOR folder and run native Apple Silicon MLX CosyVoice2 zero-shot cloning
+# Run expressive Apple Silicon MLX Qwen3-TTS narration (VoiceDesign, zero copyrighted refs needed)
 pip install -e ".[mlx]"
+aichan-tts build-pack --pack scripts/examples/charades_readme_dramatic.yaml --provider mlx-qwen3-tts --formats wav,mp3 --stitch
+
+# Or initialize gitignored BYOR folder and run Qwen3-TTS Base zero-shot voice cloning from local JP refs
 aichan-tts init-local-refs
 aichan-tts validate-refs --manifest refs_local/refs_manifest.yaml
-aichan-tts build-pack --pack scripts/examples/charades_readme.yaml --provider mlx-cosyvoice --refs-manifest refs_local/refs_manifest.yaml --formats wav,mp3 --stitch --vocal-warmth
+aichan-tts build-pack --pack scripts/examples/charades_readme_dramatic.yaml --provider mlx-qwen3-tts --mlx-mode voice-clone --refs-manifest refs_local/refs_manifest.yaml --formats wav,mp3 --stitch
 ```
 
 ## Roadmap

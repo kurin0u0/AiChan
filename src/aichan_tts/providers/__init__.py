@@ -12,10 +12,11 @@ from aichan_tts.providers.local_http import (
     ensure_safe_endpoint,
 )
 from aichan_tts.providers.macos_say import MacOSSayProvider
-from aichan_tts.providers.mlx_cosyvoice import (
-    DEFAULT_MLX_COSYVOICE_MODEL,
+from aichan_tts.providers.mlx_qwen3_tts import (
+    DEFAULT_MLX_VOICE_CLONE_MODEL,
+    DEFAULT_MLX_VOICE_DESIGN_MODEL,
     VALID_MLX_MODES,
-    MlxCosyVoiceProvider,
+    MlxQwen3TTSProvider,
 )
 from aichan_tts.providers.mock import MockTTSProvider
 
@@ -23,7 +24,7 @@ PROVIDER_NAMES = (
     "mock",
     "macos-say",
     "edge-tts",
-    "mlx-cosyvoice",
+    "mlx-qwen3-tts",
     "gpt-sovits",
     "cosyvoice",
     "fish-speech",
@@ -46,8 +47,8 @@ def create_provider(
         return MacOSSayProvider()
     if key == "edge-tts":
         return EdgeTTSProvider()
-    if key == "mlx-cosyvoice":
-        return MlxCosyVoiceProvider(model_id=model_id, mode=mlx_mode)
+    if key == "mlx-qwen3-tts":
+        return MlxQwen3TTSProvider(model_id=model_id, mode=mlx_mode)
     if key == "gpt-sovits":
         return GptSoVitsProvider(endpoint=endpoint, allow_remote=allow_remote, timeout_sec=timeout_sec)
     if key == "cosyvoice":
@@ -61,7 +62,8 @@ def create_provider(
 
 
 __all__ = [
-    "DEFAULT_MLX_COSYVOICE_MODEL",
+    "DEFAULT_MLX_VOICE_CLONE_MODEL",
+    "DEFAULT_MLX_VOICE_DESIGN_MODEL",
     "PROVIDER_NAMES",
     "VALID_MLX_MODES",
     "CosyVoiceProvider",
@@ -69,7 +71,7 @@ __all__ = [
     "FishSpeechProvider",
     "GptSoVitsProvider",
     "MacOSSayProvider",
-    "MlxCosyVoiceProvider",
+    "MlxQwen3TTSProvider",
     "MockTTSProvider",
     "ProviderResult",
     "SynthesisRequest",

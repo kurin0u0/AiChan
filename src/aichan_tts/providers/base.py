@@ -22,6 +22,7 @@ class SynthesisRequest:
     rate_override: str | None = None
     pitch_override: str | None = None
     volume_override: str | None = None
+    instruct_override: str | None = None
 
 
 @dataclass(frozen=True)

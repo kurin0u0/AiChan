@@ -1,6 +1,6 @@
 # ADR 0005：接入 Apple Silicon 原生 MLX CosyVoice 零样本后端
 
-- 状态：已决定（2026-12-26，Owner 批准本地安装 `mlx-audio-plus` 与 `mlx-community/CosyVoice2-0.5B-8bit`）
+- 状态：已替代（2026-12-26，已由 [ADR 0006](0006-mlx-qwen3-tts-expressive-engine-neon.md) 替代并按 Owner 决定清理旧模型与 `mlx-cosyvoice` 代码）
 - 节点：`character-tts-v1`
 
 ## 背景

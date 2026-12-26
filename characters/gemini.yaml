@@ -21,6 +21,7 @@ voice_profile:
   default_emotion: crisp
   base_speed: 1.04
   persona_summary: "紫蓝长发四角星猫耳异色瞳的机敏少女，声线清亮干脆、吐字利落、极重效率与执行力，干完活带一点猫系小得意。"
+  voice_design_persona: "一位十七八岁清亮干脆、聪明自信、充满锐气与朝气的二次元少女声线，语速明快富有爆发力，吐字清脆灵动。"
   emotions:
     crisp:
       speed: 1.04

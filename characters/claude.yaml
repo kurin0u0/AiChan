@@ -21,6 +21,7 @@ voice_profile:
   default_emotion: calm
   base_speed: 0.94
   persona_summary: "修长从容的橘发书卷系大姐姐，声线低沉平稳、气声柔和、略带微笑的温柔掌控感，不急不躁、不拔高音量。"
+  voice_design_persona: "一位二十五岁左右极具魅力与掌控感的成熟优雅女性，低沉丝绒般的磁性嗓音，气息充沛自然，吐字清晰富有穿透力。"
   emotions:
     calm:
       speed: 0.94
