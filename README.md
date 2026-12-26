@@ -67,6 +67,7 @@ aichan-tts build-pack --pack scripts/examples/charades_readme_dramatic.yaml --pr
 
 ## Documentation & Governance
 
+- [AI-Chan Character Visual Spec](docs/03-specs/character/ai-chan-visual-spec-neon.md) & [Visual Citations Registry](docs/03-specs/character/ai-chan-visual-citations-neon.md) — Canonical visual anchors, emotion-to-expression bindings, license tiers, and full citations for `lmy414/ai-chan-sheets` and `chen-006/meow-ai-arena`.
 - [Documentation Index](docs/README.md) — Workflow, PRD, design proposals, specs, ADRs, self-review logs, and release reports.
 - [Contributing Guide](CONTRIBUTING.md) & [Agent Rules](AGENTS.md) — Branching, commit suffixes, node 9-doc discipline, and compliance red lines.
 

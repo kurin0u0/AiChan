@@ -67,6 +67,7 @@ aichan-tts build-pack --pack scripts/examples/charades_readme_dramatic.yaml --pr
 
 ## 文档与工程规范
 
+- [AI 娘形象与视觉引用规范 Spec](docs/03-specs/character/ai-chan-visual-spec-neon.md) 与 [第三方援引与版权溯源清单](docs/03-specs/character/ai-chan-visual-citations-neon.md) — `lmy414/ai-chan-sheets` 与 `chen-006/meow-ai-arena` 双仓全量 AI 娘视觉锚点、情绪-表情映射、授权分级与法定署名规范。
 - [文档目录索引](docs/README.md) — 协作流程、PRD、设计方案、接口与数据规范、ADR、自审记录与发布报告。
 - [参与开发](CONTRIBUTING.md) 与 [Agent 须知](AGENTS.md) — 分支、提交后缀、节点九件套规范与公开仓库红线。
 

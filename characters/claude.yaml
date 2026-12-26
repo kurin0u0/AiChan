@@ -10,6 +10,24 @@ visual_reference:
   original_author: "ZipZipPipe（胖次狐）"
   attribution_text: "角色形象与原始设定参考 ZipZipPipe（https://space.bilibili.com/4168597），设定图参考 lmy414/ai-chan-sheets #11（CC BY-NC-SA 4.0，署名、非商用）。"
   license: "Non-commercial attribution required (ZipZipPipe / CC BY-NC-SA 4.0 sheets)"
+  accent_color: "#C4622D"
+  canonical_anchors:
+    - "明亮橘色过膝长卷发、琥珀金下垂眼（表情保持垂眼特征）"
+    - "高领荷叶边衬衫、披肩短斗篷、黑色束腰与金链腰饰、三片式及地长裙与褶边衬裙"
+    - "头顶橙色菊花纹花饰与蝴蝶结、金色流苏耳坠、黑色领结与花形胸针、米白系带短靴、皮面纹章书"
+  expression_map:
+    calm: "B02_表情_平静"
+    gentle_control: "B01_表情_自然微笑"
+    pleased: "B06_表情_闭眼轻笑"
+    warning: "B07_表情_认真"
+    thesis: "B01_表情_自然微笑"
+    narrative: "B02_表情_平静"
+    vivid: "B06_表情_闭眼轻笑"
+    turning_point: "B07_表情_认真"
+    punchline: "B07_表情_认真"
+    intimate: "B06_表情_闭眼轻笑"
+  alternative_sources:
+    - "https://github.com/chen-006/meow-ai-arena (art/portraits/Claude_特大_Fable.png, Claude_大_Opus.png, art/v2/portraits/Opus.png — MIT 备选，非主来源不混用)"
   excluded_sources: []
 voice_profile:
   archetype: "Makima (Chainsaw Man, JP VA archetype)"

@@ -11,6 +11,7 @@ SUPPORTED_LANGS = ("zh", "ja", "en")
 SUPPORTED_FORMATS = ("wav", "mp3", "ogg")
 LINE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{1,63}$")
 CHAR_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,31}$")
+HEX_COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 
 
 @dataclass(frozen=True)
@@ -21,6 +22,10 @@ class VisualReference:
     attribution_text: str
     license: str
     excluded_sources: tuple[str, ...] = ()
+    accent_color: str | None = None
+    canonical_anchors: tuple[str, ...] = ()
+    expression_map: dict[str, str] = field(default_factory=dict)
+    alternative_sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

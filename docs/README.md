@@ -29,6 +29,8 @@
 
 ## 03 规范与契约
 
+- [AI 娘形象与视觉引用规范 Spec（Neon）](03-specs/character/ai-chan-visual-spec-neon.md)：双源体系技术规格、Claude/Gemini/ChatGPT 视觉锚点与排除规则、情绪-表情差分映射、全量角色扩展准入规范与 AC
+- [AI 娘形象第三方援引与版权溯源清单（Neon）](03-specs/character/ai-chan-visual-citations-neon.md)：`lmy414/ai-chan-sheets`（19 条目 / 23 套）与 `chen-006/meow-ai-arena`（第 10 集、正式形象 v2、体素小人及例外条款）完整版权溯源与法定署名模板
 - [TTS 管线接口与 Schema 规范（Neon）](03-specs/api/tts-pipeline-api-neon.md)：角色配置、台词包、读音词典、输出清单与错误码
 - [语音数据与版权合规规范（Neon）](03-specs/data/voice-data-compliance-spec-neon.md)：BYOR 参考音频质量标准、署名矩阵、禁止入库资产与权利人下架流程
 
@@ -40,6 +42,7 @@
 - [PR #4 长篇朗读韵律、暖声母带与 CharADEs 配音优化自审记录（Neon）](04-reviews/pr-04-longform-narration-review-neon.md)
 - [PR #5 Apple Silicon 原生 `mlx-cosyvoice` 零样本后端自审记录（Neon）](04-reviews/pr-05-mlx-cosyvoice-provider-review-neon.md)
 - [PR #6 Apple Silicon 原生 `mlx-qwen3-tts` 高表现力配音后端自审记录（Neon）](04-reviews/pr-06-mlx-qwen3-tts-expressive-review-neon.md)
+- [PR #7 AI 娘形象双仓援引与视觉规范 Spec 自审记录（Neon）](04-reviews/pr-07-ai-chan-visual-spec-and-citations-review-neon.md)
 
 ## 05 交付与发布报告
 

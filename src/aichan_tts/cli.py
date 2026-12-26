@@ -57,7 +57,14 @@ def _cmd_list_characters(args: argparse.Namespace) -> int:
                 "visual_reference": {
                     "repo": p.visual_reference.repo,
                     "entry": p.visual_reference.entry,
+                    "original_author": p.visual_reference.original_author,
                     "attribution": p.visual_reference.attribution_text,
+                    "license": p.visual_reference.license,
+                    "accent_color": p.visual_reference.accent_color,
+                    "canonical_anchors": list(p.visual_reference.canonical_anchors),
+                    "expression_map": dict(p.visual_reference.expression_map),
+                    "alternative_sources": list(p.visual_reference.alternative_sources),
+                    "excluded_sources": list(p.visual_reference.excluded_sources),
                 },
             }
             for p in profiles

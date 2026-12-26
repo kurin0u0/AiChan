@@ -2,7 +2,7 @@
 
 - 状态：定稿（2026-12-26）
 - 关联需求：[PRD](../../01-requirements/prd-neon.md) · 节点：[character-tts-v1](../../character-tts-v1/spec-neon.md)
-- 合规边界：[THIRD_PARTY_NOTICES.md](../../../THIRD_PARTY_NOTICES.md)
+- 合规边界：[THIRD_PARTY_NOTICES.md](../../../THIRD_PARTY_NOTICES.md) · 视觉规范与双仓援引：[ai-chan-visual-spec-neon.md](../../03-specs/character/ai-chan-visual-spec-neon.md) / [ai-chan-visual-citations-neon.md](../../03-specs/character/ai-chan-visual-citations-neon.md)
 
 本文把各角色的**视觉与性格参考**、**声线原型（日语原声优）**以及**中/日/英三语配音导演参数**固化为可执行的工程配置依据，直接映射到 `characters/*.yaml` 与 `scripts/packs/agent_events.yaml`。
 

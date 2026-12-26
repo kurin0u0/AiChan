@@ -19,7 +19,7 @@
 
 ## 2. 核心数据结构（`schemas.py`）
 
-- `VisualReference`: `repo`, `entry`, `original_author`, `attribution_text`, `license`, `excluded_sources: tuple[str, ...]`
+- `VisualReference`: `repo`, `entry`, `original_author`, `attribution_text`, `license`, `excluded_sources: tuple[str, ...]`, `accent_color: str | None`, `canonical_anchors: tuple[str, ...]`, `expression_map: dict[str, str]`, `alternative_sources: tuple[str, ...]`
 - `EmotionPreset`: `name`, `speed: float`, `instruct: str`, `ref_clip: str | None`, `edge_rate: str | None`, `edge_pitch: str | None`, `edge_volume: str | None`
 - `CharacterProfile`: `id`, `display_name`, `model_family`, `status`, `enabled`, `feature_flag`, `visual_reference`, `archetype`, `source_ref_lang`, `supported_langs`, `default_emotion`, `base_speed`, `persona_summary`, `voice_design_persona`, `emotions`, `fallback_voices`
 - `VoiceLine`: `id`, `event`, `character`, `lang`, `emotion`, `text`, `pause_after_ms: int = 350`, `rate_override: str | None = None`, `pitch_override: str | None = None`, `volume_override: str | None = None`, `instruct_override: str | None = None`
@@ -31,7 +31,7 @@
 
 ### 3.1 角色合规门禁（`registry.py`）
 
-1. 加载 `characters/*.yaml` 时逐项检查必填字段；
+1. 加载 `characters/*.yaml` 时逐项检查必填字段，并对可选视觉规范字段做格式与引用完整性校验（`accent_color` 匹配 `^#[0-9A-Fa-f]{6}$`，`expression_map` 所有键必须已声明于角色 `emotions` 中）；
 2. 若 `id in {"claude", "gemini"}`：`visual_reference.repo` 必须含 `lmy414/ai-chan-sheets`，`original_author` 必须含 `ZipZipPipe`，`source_ref_lang` 必须为 `"ja"`；
 3. 若 `id == "chatgpt"`：`visual_reference.repo` 必须含 `chen-006/meow-ai-arena`，`attribution_text` 必须同时包含 `小叶子XIYZ` 与 `喵了个猫了个咪了个猫`，且 `visual_reference.repo` 不得含 `ai-chan-sheets`；
 4. `require_synthesizable(character_id, enable_chatgpt_voice=False)`：若角色 `status == "deferred"` 或 `not enabled`，且对应功能开关未开启，抛出 `AiChanError("E_CHARACTER_DEFERRED", ..., 3)`。
