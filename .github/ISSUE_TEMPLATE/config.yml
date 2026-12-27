@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation Index / 文档索引
+    url: https://github.com/kurin0u0/AiChan/blob/main/docs/README.md
+    about: Read the PRD, character persona specs, and compliance rules before opening an issue.

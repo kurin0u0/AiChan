@@ -1,0 +1,40 @@
+name: 语音反馈 · 发音问题或版权下架请求
+description: 反馈三语读音误差、母带异常，或权利人提出署名修正与内容移除请求
+title: "[Voice] "
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类型
+      options:
+        - 发音/跨语种读音问题
+        - 音质/响度母带问题
+        - 版权署名修正或移除请求
+        - 其他 Bug
+    validations:
+      required: true
+  - type: dropdown
+    id: character
+    attributes:
+      label: 涉及角色
+      options:
+        - Claude（Claude 娘）
+        - Gemini（Gemini 娘）
+        - ChatGPT（GPT 娘，当前暂缓）
+        - 通用管线
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: 语种与事件 ID
+      description: 例如 zh / ja / en，以及台词 ID（如 task_complete）
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 现象或权利诉求详情
+      description: 请勿附带个人敏感路径、API Key 或受版权保护的原始音频附件
+    validations:
+      required: true

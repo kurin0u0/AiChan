@@ -1,0 +1,29 @@
+schema_version: "1.0"
+pack_id: custom_dialogue_demo
+title: "AiChan General TTS Multi-Character Dialogue Demo"
+description: "Demonstrates general-purpose batch dubbing with arbitrary zh/ja/en lines for Claude-chan and Gemini-chan."
+lines:
+  - id: demo_01_claude_zh
+    event: dialogue
+    character: claude
+    lang: zh
+    emotion: calm
+    text: "欢迎来到 AiChan 配音测试。API 接口和 GitHub 规范都已经准备好了。"
+  - id: demo_02_gemini_zh
+    event: dialogue
+    character: gemini
+    lang: zh
+    emotion: proud
+    text: "哼，不止中文，日语和英语的三语 CI 测试我也已经一并安排妥当了！"
+  - id: demo_03_claude_ja
+    event: dialogue
+    character: claude
+    lang: ja
+    emotion: gentle_control
+    text: "日本語の参照音声から三言語へ繋ぐ設計、とても綺麗にまとまっていますね。"
+  - id: demo_04_gemini_en
+    event: dialogue
+    character: gemini
+    lang: en
+    emotion: crisp
+    text: "Zero copyrighted audio in Git, clean minus sixteen LUFS mastering—now that is real engineering."

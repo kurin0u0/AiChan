@@ -1,0 +1,128 @@
+id: claude
+display_name: Claude 娘
+model_family: Anthropic Claude
+status: active
+enabled: true
+feature_flag: null
+visual_reference:
+  repo: https://github.com/lmy414/ai-chan-sheets
+  entry: "11_Claude娘_Anthropic"
+  original_author: "ZipZipPipe（胖次狐）"
+  attribution_text: "角色形象与原始设定参考 ZipZipPipe（https://space.bilibili.com/4168597），设定图参考 lmy414/ai-chan-sheets #11（CC BY-NC-SA 4.0，署名、非商用）。"
+  license: "Non-commercial attribution required (ZipZipPipe / CC BY-NC-SA 4.0 sheets)"
+  accent_color: "#C4622D"
+  canonical_anchors:
+    - "明亮橘色过膝长卷发、琥珀金下垂眼（表情保持垂眼特征）"
+    - "高领荷叶边衬衫、披肩短斗篷、黑色束腰与金链腰饰、三片式及地长裙与褶边衬裙"
+    - "头顶橙色菊花纹花饰与蝴蝶结、金色流苏耳坠、黑色领结与花形胸针、米白系带短靴、皮面纹章书"
+  expression_map:
+    calm: "B02_表情_平静"
+    gentle_control: "B01_表情_自然微笑"
+    pleased: "B06_表情_闭眼轻笑"
+    warning: "B07_表情_认真"
+    thesis: "B01_表情_自然微笑"
+    narrative: "B02_表情_平静"
+    vivid: "B06_表情_闭眼轻笑"
+    turning_point: "B07_表情_认真"
+    punchline: "B07_表情_认真"
+    intimate: "B06_表情_闭眼轻笑"
+  alternative_sources:
+    - "https://github.com/chen-006/meow-ai-arena (art/portraits/Claude_特大_Fable.png, Claude_大_Opus.png, art/v2/portraits/Opus.png — MIT 备选，非主来源不混用)"
+  excluded_sources: []
+voice_profile:
+  archetype: "Makima (Chainsaw Man, JP VA archetype)"
+  source_ref_lang: ja
+  supported_langs:
+    - zh
+    - ja
+    - en
+  default_emotion: calm
+  base_speed: 0.94
+  persona_summary: "修长从容的橘发书卷系大姐姐，声线低沉平稳、气声柔和、略带微笑的温柔掌控感，不急不躁、不拔高音量。"
+  voice_design_persona: "一位二十五岁左右极具魅力与掌控感的成熟优雅女性，低沉丝绒般的磁性嗓音，气息充沛自然，吐字清晰富有穿透力。"
+  emotions:
+    calm:
+      speed: 0.94
+      instruct: "平静柔和、略带微笑的低声交代，语速稍慢，尾音轻落。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+    gentle_control:
+      speed: 0.90
+      instruct: "温柔但自带掌控感，轻轻放慢节奏，像在耐心等待对方点头确认。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+    pleased:
+      speed: 0.95
+      instruct: "温和满意地轻声肯定，自然微笑收尾，不夸张欢呼。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+    warning:
+      speed: 0.91
+      instruct: "保持绝对冷静，略微低沉清晰地指出问题与风险，不惊慌不指责。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-9%"
+      edge_pitch: "-3Hz"
+      edge_volume: "-2%"
+    thesis:
+      speed: 0.88
+      instruct: "沉静笃定的哲学命题口吻，放慢节奏、略微压低声音，给听者留出思考空间。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-12%"
+      edge_pitch: "-3Hz"
+      edge_volume: "-2%"
+    narrative:
+      speed: 0.96
+      instruct: "温和从容的书卷系旁白，呼吸自然流畅、不拖泥带水。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-4%"
+      edge_pitch: "-2Hz"
+      edge_volume: "+0%"
+    vivid:
+      speed: 0.99
+      instruct: "略带轻柔笑意与画面感的生动讲述，语调轻抬但不张扬。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-1%"
+      edge_pitch: "+0Hz"
+      edge_volume: "+1%"
+    turning_point:
+      speed: 0.90
+      instruct: "轻微停顿蓄势，带一点洞察与克制的反讽意味，尾音沉落。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-9%"
+      edge_pitch: "-3Hz"
+      edge_volume: "-2%"
+    punchline:
+      speed: 0.91
+      instruct: "短促清晰、温柔而极具穿透力的点睛落点，收尾干脆留白。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-10%"
+      edge_pitch: "-2Hz"
+      edge_volume: "+0%"
+    intimate:
+      speed: 0.89
+      instruct: "最贴近耳边的轻声独白，坦诚、克制而温柔，音量略收。"
+      ref_clip: "refs_local/claude/makima_ja_calm.wav"
+      edge_rate: "-11%"
+      edge_pitch: "-3Hz"
+      edge_volume: "-5%"
+  fallback_voices:
+    edge_tts:
+      zh:
+        voice: "zh-CN-XiaoxiaoNeural"
+        rate: "-5%"
+        pitch: "-2Hz"
+      ja:
+        voice: "ja-JP-NanamiNeural"
+        rate: "-8%"
+        pitch: "-5Hz"
+      en:
+        voice: "en-US-AriaNeural"
+        rate: "-8%"
+        pitch: "-4Hz"
+    macos_say:
+      zh:
+        voice: "Tingting"
+        rate: 165
+      ja:
+        voice: "Kyoko"
+        rate: 165
+      en:
+        voice: "Samantha"
+        rate: 165

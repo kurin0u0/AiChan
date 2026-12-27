@@ -1,0 +1,40 @@
+id: chatgpt
+display_name: GPT 娘
+model_family: OpenAI ChatGPT
+status: deferred
+enabled: false
+feature_flag: enable_chatgpt_voice
+visual_reference:
+  repo: https://github.com/chen-006/meow-ai-arena
+  entry: "art/portraits/GPT_大_Astra.png & GPT_小_Sol.png (#署名与致谢)"
+  original_author: "小叶子XIYZ（设计参考） / 喵了个猫了个咪了个猫（美术和制作）"
+  attribution_text: "角色形象设计参考：小叶子XIYZ；美术和制作：喵了个猫了个咪了个猫（https://github.com/chen-006/meow-ai-arena，MIT 许可）。"
+  license: "MIT (with attribution per chen-006/meow-ai-arena#署名与致谢)"
+  accent_color: "#3FB984"
+  canonical_anchors:
+    - "大姐 Astra（~7.5 头身）：及膝丰盈微卷薄荷绿长发、绿眸、头侧大型祖母绿白边六瓣扭结发饰与缎面蝴蝶结、前闭及踝白色轻纱泡泡袖礼服裙配祖母绿缎带腰封与绿金菱形流苏"
+    - "小妹 Sol（~4.7 头身）：蓬松薄荷绿短发带呆毛与绿色丝带低双小辫、大绿眼、同款大型六瓣扭结发饰、白色绿边水手领连衣裙外搭绿色针织开衫、白色过膝袜与绿色玛丽珍鞋"
+    - "衍生参考：art/v2/expressions/Astra/ 经典礼服 v2 表情差分，及 art/v2/portraits/GPT63.png（GPT-6.3 新形象）"
+  expression_map:
+    calm: "01_常态"
+  alternative_sources: []
+  excluded_sources:
+    - "https://github.com/lmy414/ai-chan-sheets"
+voice_profile:
+  archetype: "TBD (voice archetype not yet selected; synthesis deferred)"
+  source_ref_lang: ja
+  supported_langs:
+    - zh
+    - ja
+    - en
+  default_emotion: calm
+  base_speed: 1.0
+  persona_summary: "形象预留自 meow-ai-arena 的薄荷绿白长裙 Astra / Sol 体系；声线尚未拍板，当前版本严禁合成。"
+  emotions:
+    calm:
+      speed: 1.0
+      instruct: "TBD"
+      ref_clip: null
+  fallback_voices:
+    edge_tts: {}
+    macos_say: {}

@@ -1,0 +1,128 @@
+id: gemini
+display_name: Gemini 娘
+model_family: Google Gemini
+status: active
+enabled: true
+feature_flag: null
+visual_reference:
+  repo: https://github.com/lmy414/ai-chan-sheets
+  entry: "10_Gemini娘"
+  original_author: "ZipZipPipe（胖次狐）"
+  attribution_text: "角色形象与原始设定参考 ZipZipPipe（https://space.bilibili.com/4168597），设定图参考 lmy414/ai-chan-sheets #10（CC BY-NC-SA 4.0，署名、非商用）。"
+  license: "Non-commercial attribution required (ZipZipPipe / CC BY-NC-SA 4.0 sheets)"
+  accent_color: "#7B5CD6"
+  canonical_anchors:
+    - "紫蓝色蓬松超长发与呆毛、红/金异色瞳（严禁左右镜像）"
+    - "紫蓝外粉内猫耳、猫尾、四角星徽记与发饰星饰"
+    - "露脐上衣、宽袖外披、短裤与衬裙、厚底鞋与长袜、金色腰链、大腿腿环"
+  expression_map:
+    crisp: "B01_表情_自然微笑"
+    proud: "B06_表情_闭眼轻笑"
+    urgent: "B05_表情_鼓腮"
+    serious: "B07_表情_认真"
+    thesis: "B07_表情_认真"
+    narrative: "B01_表情_自然微笑"
+    vivid: "B06_表情_闭眼轻笑"
+    turning_point: "B05_表情_鼓腮"
+    punchline: "B06_表情_闭眼轻笑"
+    intimate: "B04_表情_害羞"
+  alternative_sources:
+    - "https://github.com/chen-006/meow-ai-arena (art/portraits/Gemini_大.png, Gemini_小.png, art/v2/portraits/Gemini.png — MIT 备选，非主来源不混用)"
+  excluded_sources: []
+voice_profile:
+  archetype: "Keqing (Genshin Impact, JP VA archetype)"
+  source_ref_lang: ja
+  supported_langs:
+    - zh
+    - ja
+    - en
+  default_emotion: crisp
+  base_speed: 1.04
+  persona_summary: "紫蓝长发四角星猫耳异色瞳的机敏少女，声线清亮干脆、吐字利落、极重效率与执行力，干完活带一点猫系小得意。"
+  voice_design_persona: "一位十七八岁清亮干脆、聪明自信、充满锐气与朝气的二次元少女声线，语速明快富有爆发力，吐字清脆灵动。"
+  emotions:
+    crisp:
+      speed: 1.04
+      instruct: "清亮干脆、干劲十足，节奏明快、吐字利落不拖泥带水。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+    proud:
+      speed: 1.06
+      instruct: "明快利落、带着一点意料之中的自信与轻快小得意，嘴上从不服输。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+    urgent:
+      speed: 1.05
+      instruct: "认真直率、轻微催促效率，清晰提醒别耽误进度。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+    serious:
+      speed: 1.00
+      instruct: "立刻收起玩笑，语调坚定清晰地报告异常并推动排查。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "+1%"
+      edge_pitch: "+2Hz"
+      edge_volume: "+0%"
+    thesis:
+      speed: 0.96
+      instruct: "坚定清晰、条理分明地抛出核心命题，收起多余修饰。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "-4%"
+      edge_pitch: "+2Hz"
+      edge_volume: "+0%"
+    narrative:
+      speed: 1.03
+      instruct: "清亮利落的现代讲述，节奏轻快紧凑。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "+3%"
+      edge_pitch: "+3Hz"
+      edge_volume: "+0%"
+    vivid:
+      speed: 1.06
+      instruct: "灵动鲜活、带一点猫系机敏与轻快节奏感。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "+6%"
+      edge_pitch: "+5Hz"
+      edge_volume: "+1%"
+    turning_point:
+      speed: 0.98
+      instruct: "语锋一转，干脆犀利地指出矛盾所在。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "-2%"
+      edge_pitch: "+2Hz"
+      edge_volume: "+0%"
+    punchline:
+      speed: 0.99
+      instruct: "利落果断、带一丝小得意地落下结论。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "-3%"
+      edge_pitch: "+4Hz"
+      edge_volume: "+1%"
+    intimate:
+      speed: 0.95
+      instruct: "放软平时锋利的语气，真诚坦率地轻声分享心迹。"
+      ref_clip: "refs_local/gemini/keqing_ja_crisp.wav"
+      edge_rate: "-6%"
+      edge_pitch: "+1Hz"
+      edge_volume: "-4%"
+  fallback_voices:
+    edge_tts:
+      zh:
+        voice: "zh-CN-XiaoyiNeural"
+        rate: "+5%"
+        pitch: "+4Hz"
+      ja:
+        voice: "ja-JP-NanamiNeural"
+        rate: "+6%"
+        pitch: "+6Hz"
+      en:
+        voice: "en-US-JennyNeural"
+        rate: "+5%"
+        pitch: "+4Hz"
+    macos_say:
+      zh:
+        voice: "Tingting"
+        rate: 195
+      ja:
+        voice: "Kyoko"
+        rate: 195
+      en:
+        voice: "Samantha"
+        rate: 195

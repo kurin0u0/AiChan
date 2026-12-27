@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repo-hygiene:
+    name: repo-hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check privacy, secrets, and copyrighted audio/weight isolation
+        run: python3 tools/repo/check_private.py
+
+      - name: Check bilingual READMEs, docs links, workflow rules, and templates
+        run: |
+          python3 -m pip install --upgrade pip pyyaml
+          python3 tools/docs/check_docs.py
+
+  test-and-e2e:
+    name: test-and-e2e
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg for audio mastering E2E verification
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package and test dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          if [ -f pyproject.toml ]; then
+            python3 -m pip install -e ".[dev]"
+          else
+            python3 -m pip install pytest ruff pyyaml
+          fi
+
+      - name: Run linter and test suite
+        run: |
+          if [ -d src ]; then
+            ruff check src tests tools
+            pytest -v
+          else
+            ruff check tools
+            echo "Contract-only commit: no Python package source yet."
+          fi
