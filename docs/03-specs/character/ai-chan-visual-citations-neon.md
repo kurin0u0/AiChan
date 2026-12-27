@@ -51,9 +51,10 @@
 
 ### 2.2 REF-01 合规约束
 
-1. **严格非商用**：凡引用 `lmy414/ai-chan-sheets` 中 ZipZipPipe 或 `CC BY-NC` / `CC BY-NC-SA 4.0` 条目的产物，不得用于任何商业变现或付费分发。
+1. **严格非商用**：凡引用 `lmy414/ai-chan-sheets` 中 ZipZipPipe 或 `CC BY-NC` / `CC BY-NC-SA 4.0` 条目的产物，不得用于任何商业变现或付费分发（原作者声明见 [B 站二创开放说明](https://www.bilibili.com/video/BV1bARXBYEZz/) 与 [Pixiv 署名非商用声明](https://www.pixiv.net/artworks/148186519)）。
 2. **强制署名**：必须同时署名原始画师（如 `ZipZipPipe（胖次狐）`，B 站主页 <https://space.bilibili.com/4168597>）与设定图集仓库 <https://github.com/lmy414/ai-chan-sheets>。
-3. **`unknown` 授权条目闸门**：表格中授权为 `unknown` 的条目（#08C、#12、#13、#14、#16、#17、#18、#19）在未取得原作者明确许可前，禁止纳入 AiChan 默认激活角色库。
+3. **品牌发饰与商标免责**：设定中对应公司标志形态的头饰（菊花、四角星等）未经对应科技公司授权，如权利方要求撤下须及时移除或替换。
+4. **`unknown` 授权条目闸门**：表格中授权为 `unknown` 的条目（#08C、#12、#13、#14、#16、#17、#18、#19）在未取得原作者明确许可前，禁止纳入 AiChan 默认激活角色库。
 
 ---
 

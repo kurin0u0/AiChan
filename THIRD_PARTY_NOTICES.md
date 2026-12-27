@@ -29,7 +29,8 @@ For the complete 19-entry / 23-sheet catalog of `ai-chan-sheets`, the full episo
 3. Users choosing local zero-shot cross-lingual synthesis (BYOR: Bring Your Own Reference) are solely responsible for ensuring their local reference clips comply with applicable copyright, publicity/voice rights, and strictly non-commercial personal research or fan-work terms.
 4. For CI tests and clean copyright-free local previews, AiChan ships a deterministic synthetic `mock` provider and copyright-free OS/neural fallback adapters (`macos-say`, `edge-tts`) that require zero third-party voice-actor samples.
 
-## 3. Trademarks & Takedown
+## 3. Trademarks, Brand Ornaments & Takedown
 
-- Names such as **Claude**, **Anthropic**, **Gemini**, **Google**, **ChatGPT**, **OpenAI**, **Chainsaw Man**, and **Genshin Impact** belong to their respective owners and are used solely to identify model/character references without implying endorsement or affiliation.
-- If any rights holder believes any reference, text, or link in this repository is inappropriate, please open a [Voice / Compliance Issue](https://github.com/kurin0u0/AiChan/issues/new?template=0-voice-issue.yml) and we will promptly remove or amend it.
+- Names and brand-resembling ornaments such as **Claude** / **Anthropic** (chrysanthemum mark), **Gemini** / **Google** (four-pointed star mark), **ChatGPT** / **OpenAI** (six-fold knot badge), **Chainsaw Man**, and **Genshin Impact** belong to their respective owners and are referenced solely to identify model/character personas without implying endorsement or affiliation.
+- Original ZipZipPipe reuse notices: [Bilibili announcement](https://www.bilibili.com/video/BV1bARXBYEZz/) and [Pixiv attribution/non-commercial terms](https://www.pixiv.net/artworks/148186519). The verbatim MIT License text of `chen-006/meow-ai-arena` is preserved in [characters/LICENSE.md](characters/LICENSE.md).
+- If any rights holder believes any reference, text, ornament description, or link in this repository is inappropriate, please open a [Voice / Compliance Issue](https://github.com/kurin0u0/AiChan/issues/new?template=0-voice-issue.yml) and we will promptly remove or amend it.

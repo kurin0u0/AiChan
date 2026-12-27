@@ -43,6 +43,7 @@
 - [PR #5 Apple Silicon 原生 `mlx-cosyvoice` 零样本后端自审记录（Neon）](04-reviews/pr-05-mlx-cosyvoice-provider-review-neon.md)
 - [PR #6 Apple Silicon 原生 `mlx-qwen3-tts` 高表现力配音后端自审记录（Neon）](04-reviews/pr-06-mlx-qwen3-tts-expressive-review-neon.md)
 - [PR #7 AI 娘形象双仓援引与视觉规范 Spec 自审记录（Neon）](04-reviews/pr-07-ai-chan-visual-spec-and-citations-review-neon.md)
+- [PR #8 对齐 `refiLLMe` Spec 规范与公开 PR 预检自审记录（Neon）](04-reviews/pr-08-refillme-spec-alignment-review-neon.md)
 
 ## 05 交付与发布报告
 
